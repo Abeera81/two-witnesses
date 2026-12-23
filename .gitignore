@@ -1,0 +1,17 @@
+# Per-worktree agent configuration
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secrets and dependencies
+.env
+.env.*
+!.env.example
+node_modules/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Output of `hearsay run --fake`
+results/fake/

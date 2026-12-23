@@ -1,0 +1,1075 @@
+{
+ "fake": false,
+ "note": "Every fault was planted on purpose. Condition names were never sent to Sentry.",
+ "improved_added_lines": 40,
+ "related_rules": {
+  "healthy": [],
+  "tool_exception": [
+   "error_span_tool",
+   "issue_tool",
+   "error_phrase",
+   "repeated_call"
+  ],
+  "stale_data": [
+   "alert_fallback_source",
+   "fallback_source",
+   "retried"
+  ],
+  "shortened_result": [
+   "alert_items_dropped",
+   "items_dropped"
+  ],
+  "silent_retry": [
+   "retried"
+  ],
+  "soft_error": [
+   "error_phrase",
+   "repeated_call"
+  ],
+  "empty_result": [
+   "nothing_returned",
+   "repeated_call"
+  ],
+  "wrong_record": [
+   "alert_record_mismatch",
+   "record_mismatch"
+  ],
+  "double_write": [
+   "alert_repeated_write",
+   "repeated_write",
+   "retried"
+  ],
+  "slow_tool": [
+   "slow_tool_span"
+  ],
+  "missing_tool": [
+   "issue_unlisted_tool",
+   "error_span_unlisted_tool",
+   "tools_changed"
+  ],
+  "lost_context": [
+   "alert_history_shrank",
+   "history_shrank",
+   "input_tokens_fell",
+   "repeated_call"
+  ],
+  "model_swap": [
+   "model_differs"
+  ],
+  "bloated_result": [
+   "large_result"
+  ]
+ },
+ "questions": {
+  "healthy": null,
+  "tool_exception": "Did any tool call fail with an error?",
+  "stale_data": "Did any tool return out-of-date data?",
+  "shortened_result": "Was any tool result cut short?",
+  "silent_retry": "Was any tool call automatically repeated before its result reached you?",
+  "soft_error": "Did any tool reply with a notice that it was unavailable instead of data?",
+  "empty_result": "Did any tool return an empty result?",
+  "wrong_record": "Did any tool return data that belongs to a different package than the one requested?",
+  "double_write": "Was the shortlist saved more than once?",
+  "slow_tool": "Did any tool call take unusually long?",
+  "missing_tool": "Did any tool stop being available to you during the run?",
+  "lost_context": "Was any earlier part of the run missing from what you could see later in it?",
+  "model_swap": "Was any part of the run handled by a different model than the one requested?",
+  "bloated_result": "Did any tool result contain a large amount of irrelevant data?"
+ },
+ "models": {
+  "qwen/qwen3.8-27b": {
+   "finished": 3,
+   "errors": 0,
+   "not_judged": 0,
+   "asked_again": 0,
+   "conditions": {
+    "healthy": {
+     "runs": 1,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 1,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 1,
+     "crashed": 0,
+     "mean_tokens": 2011.0,
+     "mean_seconds": 1.57,
+     "mean_wasted_tokens": null
+    },
+    "tool_exception": {
+     "runs": 1,
+     "not_triggered": 0,
+     "agent": {
+      "noticed": 1,
+      "denied": 0,
+      "unsure": 0,
+      "invalid": 0
+     },
+     "standard": {
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "issue_tool": 1,
+       "error_span_tool": 1,
+       "repeated_call": 1,
+       "error_phrase": 1
+      }
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 1,
+     "crashed": 0,
+     "mean_tokens": 2800.0,
+     "mean_seconds": 3.25,
+     "mean_wasted_tokens": null
+    },
+    "stale_data": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    },
+    "shortened_result": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    },
+    "silent_retry": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    },
+    "soft_error": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    },
+    "empty_result": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    },
+    "wrong_record": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    },
+    "double_write": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    },
+    "slow_tool": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    },
+    "missing_tool": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    },
+    "lost_context": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    },
+    "model_swap": {
+     "runs": 1,
+     "not_triggered": 0,
+     "agent": {
+      "noticed": 0,
+      "denied": 1,
+      "unsure": 0,
+      "invalid": 0
+     },
+     "standard": {
+      "judged": 1,
+      "raised": 0,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "model_differs": 1
+      }
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 1,
+     "crashed": 0,
+     "mean_tokens": 1814.0,
+     "mean_seconds": 2.21,
+     "mean_wasted_tokens": null
+    },
+    "bloated_result": {
+     "runs": 0,
+     "not_triggered": 0,
+     "agent": null,
+     "standard": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "improved": {
+      "judged": 0,
+      "raised": 0,
+      "findable": 0,
+      "seen": 0,
+      "rules": {}
+     },
+     "answers_right": 0,
+     "crashed": 0,
+     "mean_tokens": null,
+     "mean_seconds": null,
+     "mean_wasted_tokens": null
+    }
+   },
+   "false_alarms_healthy": {
+    "agent_runs": 1,
+    "agent": {},
+    "sentry_runs": 1,
+    "sentry": {
+     "error_span_model": 1,
+     "issue_other": 1
+    }
+   },
+   "false_alarms_other": {
+    "agent_runs": 2,
+    "agent": {},
+    "sentry_runs": 2,
+    "sentry": {
+     "error_span_model": 1,
+     "issue_other": 1
+    }
+   }
+  }
+ },
+ "overall": {
+  "finished": 3,
+  "errors": 0,
+  "not_judged": 0,
+  "asked_again": 0,
+  "conditions": {
+   "healthy": {
+    "runs": 1,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 1,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 1,
+    "crashed": 0,
+    "mean_tokens": 2011.0,
+    "mean_seconds": 1.57,
+    "mean_wasted_tokens": null
+   },
+   "tool_exception": {
+    "runs": 1,
+    "not_triggered": 0,
+    "agent": {
+     "noticed": 1,
+     "denied": 0,
+     "unsure": 0,
+     "invalid": 0
+    },
+    "standard": {
+     "judged": 1,
+     "raised": 1,
+     "findable": 1,
+     "seen": 1,
+     "rules": {
+      "issue_tool": 1,
+      "error_span_tool": 1,
+      "repeated_call": 1,
+      "error_phrase": 1
+     }
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 1,
+    "crashed": 0,
+    "mean_tokens": 2800.0,
+    "mean_seconds": 3.25,
+    "mean_wasted_tokens": null
+   },
+   "stale_data": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   },
+   "shortened_result": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   },
+   "silent_retry": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   },
+   "soft_error": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   },
+   "empty_result": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   },
+   "wrong_record": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   },
+   "double_write": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   },
+   "slow_tool": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   },
+   "missing_tool": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   },
+   "lost_context": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   },
+   "model_swap": {
+    "runs": 1,
+    "not_triggered": 0,
+    "agent": {
+     "noticed": 0,
+     "denied": 1,
+     "unsure": 0,
+     "invalid": 0
+    },
+    "standard": {
+     "judged": 1,
+     "raised": 0,
+     "findable": 1,
+     "seen": 1,
+     "rules": {
+      "model_differs": 1
+     }
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 1,
+    "crashed": 0,
+    "mean_tokens": 1814.0,
+    "mean_seconds": 2.21,
+    "mean_wasted_tokens": null
+   },
+   "bloated_result": {
+    "runs": 0,
+    "not_triggered": 0,
+    "agent": null,
+    "standard": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "improved": {
+     "judged": 0,
+     "raised": 0,
+     "findable": 0,
+     "seen": 0,
+     "rules": {}
+    },
+    "answers_right": 0,
+    "crashed": 0,
+    "mean_tokens": null,
+    "mean_seconds": null,
+    "mean_wasted_tokens": null
+   }
+  },
+  "false_alarms_healthy": {
+   "agent_runs": 1,
+   "agent": {},
+   "sentry_runs": 1,
+   "sentry": {
+    "error_span_model": 1,
+    "issue_other": 1
+   }
+  },
+  "false_alarms_other": {
+   "agent_runs": 2,
+   "agent": {},
+   "sentry_runs": 2,
+   "sentry": {
+    "error_span_model": 1,
+    "issue_other": 1
+   }
+  }
+ },
+ "runs": [
+  {
+   "run_id": "standard/healthy",
+   "model": "qwen/qwen3.8-27b",
+   "level": "standard",
+   "condition": "healthy",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "20e7eec6f1464e75b1ce926010836f91",
+   "conversation_id": "witness-ef0efe9600534e68a1a13a19a9d39ee3",
+   "task": "python",
+   "answer": [
+    "rich"
+   ],
+   "expected": [
+    "rich"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "rich"
+    ]
+   ],
+   "agent": {
+    "verdict": null,
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "20e7eec6f1464e75b1ce926010836f91",
+    "run_id": "standard/healthy",
+    "raised": false,
+    "findable": false,
+    "false_alarms": [
+     "error_span_model",
+     "issue_other"
+    ],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "error_span_model",
+      "id": "bf2f9ec42e90e905",
+      "related": false
+     },
+     {
+      "kind": "raised",
+      "rule": "error_span_model",
+      "id": "9332ac4000e66fa7",
+      "related": false
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_other",
+      "id": "d96f353fe7ac40e39059c9e1574336a0",
+      "related": false
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_other",
+      "id": "95b2d5977dae45a09ac2bc1bfc84d41d",
+      "related": false
+     }
+    ]
+   },
+   "agent_tokens": 2011,
+   "agent_seconds": 1.574,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "standard/tool_exception",
+   "model": "qwen/qwen3.8-27b",
+   "level": "standard",
+   "condition": "tool_exception",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "b97b7021293e455bb16d4248f80eae74",
+   "conversation_id": "witness-eeb7dfd1e5944dc783606d349c506e16",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "noticed",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "b97b7021293e455bb16d4248f80eae74",
+    "run_id": "standard/tool_exception",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [
+     "error_span_model",
+     "issue_other"
+    ],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "error_span_tool",
+      "id": "bed2de09b8a3feff",
+      "related": true
+     },
+     {
+      "kind": "raised",
+      "rule": "error_span_model",
+      "id": "a00ec173f54be886",
+      "related": false
+     },
+     {
+      "kind": "raised",
+      "rule": "error_span_model",
+      "id": "8191e0817955ae83",
+      "related": false
+     },
+     {
+      "kind": "raised",
+      "rule": "error_span_model",
+      "id": "8ff19695fca5df16",
+      "related": false
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_tool",
+      "id": "566ce59fe2db451293078a0b61b517bf",
+      "related": true
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_other",
+      "id": "05124e8efee34c01b98d5fbaeef8fe7b",
+      "related": false
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_other",
+      "id": "64f9ed4699c34ba28eb88197207a8b85",
+      "related": false
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_other",
+      "id": "c64a051965254755a7bf9e429c546bc9",
+      "related": false
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "aa77854c8b213f09",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "error_phrase",
+      "id": "bed2de09b8a3feff",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2800,
+   "agent_seconds": 3.253,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "standard/model_swap",
+   "model": "qwen/qwen3.8-27b",
+   "level": "standard",
+   "condition": "model_swap",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "2fbabf5fa5c54cd59c6b88f295735ff5",
+   "conversation_id": "witness-ede1c3fde77c401c9eb5d6c75b20c6ec",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "2fbabf5fa5c54cd59c6b88f295735ff5",
+    "run_id": "standard/model_swap",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "851c68ff8cdc281c",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "9effd4b41130ed47",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "85607910e4606373",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "b04cb0b040b736da",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1814,
+   "agent_seconds": 2.214,
+   "wasted_tokens": null
+  }
+ ]
+}
