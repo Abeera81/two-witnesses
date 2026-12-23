@@ -82,3 +82,7 @@ To play the demo, open `demo/index.html`. Run the tests with `uv run pytest`.
 - Labels such as `T-003` or `D-002` in comments refer to our own planning notes.
 
 An independent experiment for the DEV Sentry Agent Tracing Challenge. Sentry did not make, sponsor or endorse it. Built with Claude Code.
+
+## License
+
+[MIT](LICENSE)
