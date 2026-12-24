@@ -197,6 +197,29 @@ def test_improved_run_appears_after_a_rebuild(results):
     assert improved["raised"] and improved["raised_by"] == [CHECKS["alert_fallback_source"]]
 
 
+def test_improved_attempts_that_all_failed(results, tmp_path):
+    def shown():
+        data = write_data(tmp_path, tmp_path / "data.js")
+        return data["rounds"][0], play(tmp_path / "data.js")["screens"][2]["text"]
+
+    results.add("stale_data")
+    results.add("stale_data", QWEN, "improved", change=failed())  # of another model
+    shown_round, text = shown()
+    assert shown_round["improved_failed_attempts"] == 0 and "Not run yet with this model" in text
+
+    results.add("stale_data", SMALL, "improved", change=failed())
+    results.add("stale_data", SMALL, "improved", change=failed())
+    shown_round, text = shown()
+    assert shown_round["improved"] is None and shown_round["improved_failed_attempts"] == 2
+    assert "Never finished with this model: 2 attempts ended in an error" in text
+    assert "Not run yet" not in text and "secret provider text" not in text
+
+    results.add("stale_data", SMALL, "improved")  # finished in the end
+    shown_round, text = shown()
+    assert shown_round["improved_failed_attempts"] == 0
+    assert "Never finished" not in text and "Not run yet" not in text
+
+
 # --- counts ---
 
 

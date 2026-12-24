@@ -167,7 +167,11 @@
     return list.length ? [el("p", {}, intro), el("ul", {}, ...list.map((text) => el("li", {}, text)))] : [];
   }
 
-  function verdict(result) {
+  function verdict(result, failedAttempts) {
+    if (failedAttempts) {
+      return [el("p", { class: "verdict" },
+        `– Never finished with this model: ${plural(failedAttempts, "attempt")} ended in an error`)];
+    }
     if (!result) {
       return [el("p", { class: "verdict" }, "– Not run yet with this model")];
     }
@@ -218,9 +222,9 @@
           el("h3", { class: "who" }, "Sentry"),
           sentryMark,
           el("h4", {}, "Standard tracing"),
-          ...verdict(round.standard),
+          ...verdict(round.standard, 0),
           el("h4", {}, "Improved tracing"),
-          ...verdict(round.improved)
+          ...verdict(round.improved, round.improved_failed_attempts)
         )
       ),
       el("p", {}, `Score: ${points} of ${asked}`),
@@ -285,7 +289,7 @@
         "The agent column covers both tracing levels, because tracing does not change what the agent sees. " +
         "“Findable” means a general search of the trace points at the fault, with or without an alert. " +
         "In the control row nothing was broken, so anything above zero is a false alarm. " +
-        "Totals are lower where a run has not finished."),
+        "Totals are lower where every attempt with a model ended in an error."),
       el("button", { type: "button", class: "quiet", onclick: start }, "Play again")
     );
   }

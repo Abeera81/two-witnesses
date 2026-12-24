@@ -113,10 +113,11 @@ tr.control { border-top: 3px double var(--line); }
 @media (max-width: 30rem) {
   /* Fixed widths, so that the table is never wider than the screen. */
   table { table-layout: fixed; font-size: 0.78rem; overflow-wrap: anywhere; }
-  thead th { font-size: 0.68rem; }
-  th, td { padding: 0.35rem 0.15rem; }
-  .w-name { width: 25%; }
-  .w-agent-count { width: 15%; }
+  th, td { padding: 0.35rem 0.1rem; }
+  thead th { font-size: 0.68rem; overflow-wrap: normal; } /* headers break between words only */
+  tbody th { font-weight: 400; }
+  .w-name { width: 22%; }
+  .w-agent-count { width: 18%; }
   .w-alert { width: 13%; }
   .w-findable { width: 17%; }
 }

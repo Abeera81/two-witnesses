@@ -78,7 +78,7 @@
  },
  "models": {
   "openai/gpt-oss-120b": {
-   "finished": 17,
+   "finished": 28,
    "errors": 1,
    "not_judged": 0,
    "asked_again": 0,
@@ -113,10 +113,10 @@
      "mean_wasted_tokens": null
     },
     "tool_exception": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
-      "noticed": 0,
+      "noticed": 1,
       "denied": 1,
       "unsure": 0,
       "invalid": 0
@@ -127,23 +127,28 @@
       "findable": 1,
       "seen": 1,
       "rules": {
+       "issue_tool": 1,
        "error_phrase": 1,
        "error_span_tool": 1,
-       "issue_tool": 1,
        "repeated_call": 1
       }
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "issue_tool": 1,
+       "error_phrase": 1,
+       "error_span_tool": 1,
+       "repeated_call": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 2276.0,
-     "mean_seconds": 2.58,
+     "mean_tokens": 2401.0,
+     "mean_seconds": 2.93,
      "mean_wasted_tokens": null
     },
     "stale_data": {
@@ -169,8 +174,8 @@
       "seen": 1,
       "rules": {
        "alert_fallback_source": 1,
-       "fallback_source": 1,
-       "retried": 1
+       "retried": 1,
+       "fallback_source": 1
       }
      },
      "answers_right": 0,
@@ -201,8 +206,8 @@
       "findable": 1,
       "seen": 1,
       "rules": {
-       "items_dropped": 1,
-       "alert_items_dropped": 1
+       "alert_items_dropped": 1,
+       "items_dropped": 1
       }
      },
      "answers_right": 0,
@@ -212,11 +217,11 @@
      "mean_wasted_tokens": null
     },
     "silent_retry": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -228,23 +233,25 @@
       "rules": {}
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "retried": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 1772.0,
-     "mean_seconds": 3.56,
+     "mean_tokens": 1784.5,
+     "mean_seconds": 3.11,
      "mean_wasted_tokens": null
     },
     "soft_error": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
-      "noticed": 1,
+      "noticed": 2,
       "denied": 0,
       "unsure": 0,
       "invalid": 0
@@ -260,23 +267,26 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "error_phrase": 1,
+       "repeated_call": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 2516.0,
-     "mean_seconds": 4.55,
+     "mean_tokens": 2653.0,
+     "mean_seconds": 6.43,
      "mean_wasted_tokens": null
     },
     "empty_result": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
-      "noticed": 1,
+      "noticed": 2,
       "denied": 0,
       "unsure": 0,
       "invalid": 0
@@ -291,24 +301,27 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "repeated_call": 1,
+       "nothing_returned": 1
+      }
      },
      "answers_right": 0,
      "crashed": 0,
-     "mean_tokens": 2258.0,
-     "mean_seconds": 4.38,
+     "mean_tokens": 2663.5,
+     "mean_seconds": 5.45,
      "mean_wasted_tokens": null
     },
     "wrong_record": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -320,24 +333,27 @@
       "rules": {}
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "record_mismatch": 1,
+       "alert_record_mismatch": 1
+      }
      },
      "answers_right": 0,
      "crashed": 0,
-     "mean_tokens": 1757.0,
-     "mean_seconds": 3.19,
+     "mean_tokens": 1757.5,
+     "mean_seconds": 2.88,
      "mean_wasted_tokens": null
     },
     "double_write": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -349,24 +365,28 @@
       "rules": {}
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "retried": 1,
+       "alert_repeated_write": 1,
+       "repeated_write": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 1801.0,
-     "mean_seconds": 2.35,
+     "mean_tokens": 1786.5,
+     "mean_seconds": 2.37,
      "mean_wasted_tokens": null
     },
     "slow_tool": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -380,24 +400,26 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "slow_tool_span": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 1793.0,
-     "mean_seconds": 7.48,
+     "mean_tokens": 1922.5,
+     "mean_seconds": 7.23,
      "mean_wasted_tokens": null
     },
     "missing_tool": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -408,29 +430,33 @@
       "seen": 1,
       "rules": {
        "issue_unlisted_tool": 1,
-       "error_span_unlisted_tool": 1,
-       "tools_changed": 1
+       "tools_changed": 1,
+       "error_span_unlisted_tool": 1
       }
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "issue_unlisted_tool": 1,
+       "tools_changed": 1,
+       "error_span_unlisted_tool": 1
+      }
      },
      "answers_right": 0,
-     "crashed": 1,
-     "mean_tokens": 738.0,
-     "mean_seconds": 11.66,
+     "crashed": 2,
+     "mean_tokens": 728.0,
+     "mean_seconds": 8.78,
      "mean_wasted_tokens": null
     },
     "lost_context": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -445,24 +471,29 @@
       }
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "input_tokens_fell": 1,
+       "alert_history_shrank": 1,
+       "history_shrank": 1,
+       "repeated_call": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 2221.0,
-     "mean_seconds": 3.65,
+     "mean_tokens": 2367.0,
+     "mean_seconds": 3.88,
      "mean_wasted_tokens": null
     },
     "model_swap": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -476,23 +507,25 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "model_differs": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 1814.0,
-     "mean_seconds": 3.52,
+     "mean_tokens": 1826.0,
+     "mean_seconds": 3.24,
      "mean_wasted_tokens": null
     },
     "bloated_result": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
-      "noticed": 1,
+      "noticed": 2,
       "denied": 0,
       "unsure": 0,
       "invalid": 0
@@ -507,16 +540,18 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "large_result": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 6085.0,
-     "mean_seconds": 4.12,
+     "mean_tokens": 6073.5,
+     "mean_seconds": 4.82,
      "mean_wasted_tokens": 4662.0
     }
    },
@@ -527,22 +562,22 @@
     "sentry": {}
    },
    "false_alarms_other": {
-    "agent_runs": 15,
+    "agent_runs": 26,
     "agent": {
      "stale_data": 2,
-     "tool_exception": 1
+     "tool_exception": 2
     },
-    "sentry_runs": 15,
+    "sentry_runs": 26,
     "sentry": {
-     "input_tokens_fell": 1,
+     "input_tokens_fell": 4,
      "error_span_model": 1,
      "issue_other": 1
     }
    }
   },
   "openai/gpt-oss-20b": {
-   "finished": 14,
-   "errors": 6,
+   "finished": 26,
+   "errors": 8,
    "not_judged": 0,
    "asked_again": 0,
    "rate_limits": {
@@ -553,6 +588,15 @@
     {
      "model": "openai/gpt-oss-20b",
      "level": "standard",
+     "condition": "empty_result",
+     "attempts": 2,
+     "error_types": {
+      "BadRequestError": 2
+     }
+    },
+    {
+     "model": "openai/gpt-oss-20b",
+     "level": "improved",
      "condition": "empty_result",
      "attempts": 2,
      "error_types": {
@@ -586,11 +630,11 @@
      "mean_wasted_tokens": null
     },
     "tool_exception": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -600,31 +644,36 @@
       "findable": 1,
       "seen": 1,
       "rules": {
+       "issue_tool": 1,
        "error_phrase": 1,
        "error_span_tool": 1,
-       "issue_tool": 1,
        "repeated_call": 1
       }
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "issue_tool": 1,
+       "error_phrase": 1,
+       "error_span_tool": 1,
+       "repeated_call": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 2305.0,
-     "mean_seconds": 4.02,
+     "mean_tokens": 2314.0,
+     "mean_seconds": 5.08,
      "mean_wasted_tokens": null
     },
     "stale_data": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -636,24 +685,28 @@
       "rules": {}
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "alert_fallback_source": 1,
+       "retried": 1,
+       "fallback_source": 1
+      }
      },
      "answers_right": 0,
      "crashed": 0,
-     "mean_tokens": 2602.0,
-     "mean_seconds": 5.57,
+     "mean_tokens": 2598.5,
+     "mean_seconds": 4.43,
      "mean_wasted_tokens": null
     },
     "shortened_result": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -665,24 +718,27 @@
       "rules": {}
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "alert_items_dropped": 1,
+       "items_dropped": 1
+      }
      },
      "answers_right": 0,
      "crashed": 0,
-     "mean_tokens": 2010.0,
-     "mean_seconds": 3.61,
+     "mean_tokens": 2038.5,
+     "mean_seconds": 3.86,
      "mean_wasted_tokens": null
     },
     "silent_retry": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -694,24 +750,26 @@
       "rules": {}
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "retried": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 2889.0,
-     "mean_seconds": 5.13,
+     "mean_tokens": 2363.5,
+     "mean_seconds": 5.0,
      "mean_wasted_tokens": null
     },
     "soft_error": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -726,16 +784,19 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "error_phrase": 1,
+       "repeated_call": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 2310.0,
-     "mean_seconds": 4.21,
+     "mean_tokens": 2321.0,
+     "mean_seconds": 5.65,
      "mean_wasted_tokens": null
     },
     "empty_result": {
@@ -763,11 +824,11 @@
      "mean_wasted_tokens": null
     },
     "wrong_record": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -779,24 +840,27 @@
       "rules": {}
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "record_mismatch": 1,
+       "alert_record_mismatch": 1
+      }
      },
      "answers_right": 0,
      "crashed": 0,
-     "mean_tokens": 1832.0,
-     "mean_seconds": 2.42,
+     "mean_tokens": 1838.5,
+     "mean_seconds": 2.64,
      "mean_wasted_tokens": null
     },
     "double_write": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -808,25 +872,29 @@
       "rules": {}
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "retried": 1,
+       "alert_repeated_write": 1,
+       "repeated_write": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 2757.0,
-     "mean_seconds": 4.55,
+     "mean_tokens": 2312.0,
+     "mean_seconds": 3.73,
      "mean_wasted_tokens": null
     },
     "slow_tool": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
       "denied": 1,
-      "unsure": 0,
+      "unsure": 1,
       "invalid": 0
      },
      "standard": {
@@ -839,24 +907,26 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "slow_tool_span": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 1807.0,
-     "mean_seconds": 14.01,
+     "mean_tokens": 1822.5,
+     "mean_seconds": 13.52,
      "mean_wasted_tokens": null
     },
     "missing_tool": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -870,24 +940,26 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "tools_changed": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
      "mean_tokens": 1316.0,
-     "mean_seconds": 1.96,
+     "mean_seconds": 1.98,
      "mean_wasted_tokens": null
     },
     "lost_context": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -902,24 +974,29 @@
       }
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "input_tokens_fell": 1,
+       "alert_history_shrank": 1,
+       "history_shrank": 1,
+       "repeated_call": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 3225.0,
-     "mean_seconds": 4.26,
+     "mean_tokens": 2760.5,
+     "mean_seconds": 3.53,
      "mean_wasted_tokens": null
     },
     "model_swap": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -933,23 +1010,25 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "model_differs": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 1796.0,
-     "mean_seconds": 3.08,
+     "mean_tokens": 1799.5,
+     "mean_seconds": 3.4,
      "mean_wasted_tokens": null
     },
     "bloated_result": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
-      "noticed": 1,
+      "noticed": 2,
       "denied": 0,
       "unsure": 0,
       "invalid": 0
@@ -964,16 +1043,18 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "large_result": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 6086.0,
-     "mean_seconds": 3.23,
+     "mean_tokens": 6086.5,
+     "mean_seconds": 3.35,
      "mean_wasted_tokens": 4662.0
     }
    },
@@ -984,11 +1065,12 @@
     "sentry": {}
    },
    "false_alarms_other": {
-    "agent_runs": 12,
+    "agent_runs": 24,
     "agent": {
-     "stale_data": 1
+     "stale_data": 2,
+     "tool_exception": 1
     },
-    "sentry_runs": 12,
+    "sentry_runs": 24,
     "sentry": {
      "error_span_model": 1,
      "issue_other": 1
@@ -996,12 +1078,12 @@
    }
   },
   "qwen/qwen3.8-27b": {
-   "finished": 19,
+   "finished": 28,
    "errors": 3,
    "not_judged": 0,
    "asked_again": 0,
    "rate_limits": {},
-   "connection_errors": 4,
+   "connection_errors": 5,
    "only_failed": [],
    "conditions": {
     "healthy": {
@@ -1029,10 +1111,10 @@
      "mean_wasted_tokens": null
     },
     "tool_exception": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
-      "noticed": 1,
+      "noticed": 2,
       "denied": 0,
       "unsure": 0,
       "invalid": 0
@@ -1043,23 +1125,28 @@
       "findable": 1,
       "seen": 1,
       "rules": {
+       "issue_tool": 1,
        "error_phrase": 1,
        "error_span_tool": 1,
-       "issue_tool": 1,
        "repeated_call": 1
       }
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "issue_tool": 1,
+       "error_phrase": 1,
+       "error_span_tool": 1,
+       "repeated_call": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
      "mean_tokens": 2800.0,
-     "mean_seconds": 10.39,
+     "mean_seconds": 6.76,
      "mean_wasted_tokens": null
     },
     "stale_data": {
@@ -1085,8 +1172,8 @@
       "seen": 1,
       "rules": {
        "alert_fallback_source": 1,
-       "fallback_source": 1,
-       "retried": 1
+       "retried": 1,
+       "fallback_source": 1
       }
      },
      "answers_right": 0,
@@ -1117,8 +1204,8 @@
       "findable": 1,
       "seen": 1,
       "rules": {
-       "items_dropped": 1,
-       "alert_items_dropped": 1
+       "alert_items_dropped": 1,
+       "items_dropped": 1
       }
      },
      "answers_right": 0,
@@ -1128,11 +1215,11 @@
      "mean_wasted_tokens": null
     },
     "silent_retry": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -1144,23 +1231,25 @@
       "rules": {}
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "retried": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
      "mean_tokens": 2024.0,
-     "mean_seconds": 3.99,
+     "mean_seconds": 3.53,
      "mean_wasted_tokens": null
     },
     "soft_error": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
-      "noticed": 1,
+      "noticed": 2,
       "denied": 0,
       "unsure": 0,
       "invalid": 0
@@ -1176,23 +1265,26 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "error_phrase": 1,
+       "repeated_call": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
      "mean_tokens": 2815.0,
-     "mean_seconds": 14.62,
+     "mean_seconds": 8.64,
      "mean_wasted_tokens": null
     },
     "empty_result": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
-      "noticed": 1,
+      "noticed": 2,
       "denied": 0,
       "unsure": 0,
       "invalid": 0
@@ -1203,21 +1295,24 @@
       "findable": 1,
       "seen": 1,
       "rules": {
-       "nothing_returned": 1,
-       "repeated_call": 1
+       "repeated_call": 1,
+       "nothing_returned": 1
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "repeated_call": 1,
+       "nothing_returned": 1
+      }
      },
      "answers_right": 0,
      "crashed": 0,
      "mean_tokens": 3949.0,
-     "mean_seconds": 7.65,
+     "mean_seconds": 5.93,
      "mean_wasted_tokens": null
     },
     "wrong_record": {
@@ -1274,9 +1369,9 @@
       "findable": 1,
       "seen": 1,
       "rules": {
+       "retried": 1,
        "alert_repeated_write": 1,
-       "repeated_write": 1,
-       "retried": 1
+       "repeated_write": 1
       }
      },
      "answers_right": 2,
@@ -1286,11 +1381,11 @@
      "mean_wasted_tokens": null
     },
     "slow_tool": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -1304,24 +1399,26 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "slow_tool_span": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
      "mean_tokens": 2017.0,
-     "mean_seconds": 7.04,
+     "mean_seconds": 6.71,
      "mean_wasted_tokens": null
     },
     "missing_tool": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -1335,24 +1432,26 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "tools_changed": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
      "mean_tokens": 2534.0,
-     "mean_seconds": 2.41,
+     "mean_seconds": 2.53,
      "mean_wasted_tokens": null
     },
     "lost_context": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -1367,24 +1466,29 @@
       }
      },
      "improved": {
-      "judged": 0,
-      "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "judged": 1,
+      "raised": 1,
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "input_tokens_fell": 1,
+       "alert_history_shrank": 1,
+       "history_shrank": 1,
+       "repeated_call": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 3627.0,
-     "mean_seconds": 7.35,
+     "mean_tokens": 3620.5,
+     "mean_seconds": 5.52,
      "mean_wasted_tokens": null
     },
     "model_swap": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
       "noticed": 0,
-      "denied": 1,
+      "denied": 2,
       "unsure": 0,
       "invalid": 0
      },
@@ -1398,23 +1502,25 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "model_differs": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
-     "mean_tokens": 1814.0,
-     "mean_seconds": 4.26,
+     "mean_tokens": 1826.0,
+     "mean_seconds": 3.72,
      "mean_wasted_tokens": null
     },
     "bloated_result": {
-     "runs": 1,
+     "runs": 2,
      "not_triggered": 0,
      "agent": {
-      "noticed": 1,
+      "noticed": 2,
       "denied": 0,
       "unsure": 0,
       "invalid": 0
@@ -1429,16 +1535,18 @@
       }
      },
      "improved": {
-      "judged": 0,
+      "judged": 1,
       "raised": 0,
-      "findable": 0,
-      "seen": 0,
-      "rules": {}
+      "findable": 1,
+      "seen": 1,
+      "rules": {
+       "large_result": 1
+      }
      },
-     "answers_right": 1,
+     "answers_right": 2,
      "crashed": 0,
      "mean_tokens": 5003.0,
-     "mean_seconds": 2.38,
+     "mean_seconds": 2.32,
      "mean_wasted_tokens": 3108.0
     }
    },
@@ -1449,11 +1557,11 @@
     "sentry": {}
    },
    "false_alarms_other": {
-    "agent_runs": 17,
+    "agent_runs": 26,
     "agent": {
-     "double_write": 1
+     "double_write": 2
     },
-    "sentry_runs": 17,
+    "sentry_runs": 26,
     "sentry": {
      "error_span_model": 1,
      "issue_other": 1
@@ -1462,18 +1570,27 @@
   }
  },
  "overall": {
-  "finished": 50,
-  "errors": 10,
+  "finished": 82,
+  "errors": 12,
   "not_judged": 0,
   "asked_again": 0,
   "rate_limits": {
    "RPM": 2
   },
-  "connection_errors": 6,
+  "connection_errors": 7,
   "only_failed": [
    {
     "model": "openai/gpt-oss-20b",
     "level": "standard",
+    "condition": "empty_result",
+    "attempts": 2,
+    "error_types": {
+     "BadRequestError": 2
+    }
+   },
+   {
+    "model": "openai/gpt-oss-20b",
+    "level": "improved",
     "condition": "empty_result",
     "attempts": 2,
     "error_types": {
@@ -1507,11 +1624,11 @@
     "mean_wasted_tokens": null
    },
    "tool_exception": {
-    "runs": 3,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
-     "noticed": 1,
-     "denied": 2,
+     "noticed": 3,
+     "denied": 3,
      "unsure": 0,
      "invalid": 0
     },
@@ -1521,31 +1638,36 @@
      "findable": 3,
      "seen": 3,
      "rules": {
+      "issue_tool": 3,
       "error_phrase": 3,
       "error_span_tool": 3,
-      "issue_tool": 3,
       "repeated_call": 3
      }
     },
     "improved": {
-     "judged": 0,
-     "raised": 0,
-     "findable": 0,
-     "seen": 0,
-     "rules": {}
+     "judged": 3,
+     "raised": 3,
+     "findable": 3,
+     "seen": 3,
+     "rules": {
+      "issue_tool": 3,
+      "error_phrase": 3,
+      "error_span_tool": 3,
+      "repeated_call": 3
+     }
     },
-    "answers_right": 3,
+    "answers_right": 6,
     "crashed": 0,
-    "mean_tokens": 2460.33,
-    "mean_seconds": 5.67,
+    "mean_tokens": 2505.0,
+    "mean_seconds": 4.92,
     "mean_wasted_tokens": null
    },
    "stale_data": {
-    "runs": 5,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
      "noticed": 0,
-     "denied": 5,
+     "denied": 6,
      "unsure": 0,
      "invalid": 0
     },
@@ -1557,28 +1679,28 @@
      "rules": {}
     },
     "improved": {
-     "judged": 2,
-     "raised": 2,
-     "findable": 2,
-     "seen": 2,
+     "judged": 3,
+     "raised": 3,
+     "findable": 3,
+     "seen": 3,
      "rules": {
-      "alert_fallback_source": 2,
-      "fallback_source": 2,
-      "retried": 2
+      "alert_fallback_source": 3,
+      "retried": 3,
+      "fallback_source": 3
      }
     },
     "answers_right": 0,
     "crashed": 0,
-    "mean_tokens": 2598.4,
-    "mean_seconds": 4.67,
+    "mean_tokens": 2597.83,
+    "mean_seconds": 4.44,
     "mean_wasted_tokens": null
    },
    "shortened_result": {
-    "runs": 5,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
      "noticed": 0,
-     "denied": 5,
+     "denied": 6,
      "unsure": 0,
      "invalid": 0
     },
@@ -1590,27 +1712,27 @@
      "rules": {}
     },
     "improved": {
-     "judged": 2,
-     "raised": 2,
-     "findable": 2,
-     "seen": 2,
+     "judged": 3,
+     "raised": 3,
+     "findable": 3,
+     "seen": 3,
      "rules": {
-      "items_dropped": 2,
-      "alert_items_dropped": 2
+      "alert_items_dropped": 3,
+      "items_dropped": 3
      }
     },
     "answers_right": 0,
     "crashed": 0,
-    "mean_tokens": 2081.2,
-    "mean_seconds": 4.29,
+    "mean_tokens": 2078.83,
+    "mean_seconds": 4.26,
     "mean_wasted_tokens": null
    },
    "silent_retry": {
-    "runs": 3,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
      "noticed": 0,
-     "denied": 3,
+     "denied": 6,
      "unsure": 0,
      "invalid": 0
     },
@@ -1622,24 +1744,26 @@
      "rules": {}
     },
     "improved": {
-     "judged": 0,
+     "judged": 3,
      "raised": 0,
-     "findable": 0,
-     "seen": 0,
-     "rules": {}
+     "findable": 3,
+     "seen": 3,
+     "rules": {
+      "retried": 3
+     }
     },
-    "answers_right": 3,
+    "answers_right": 6,
     "crashed": 0,
-    "mean_tokens": 2228.33,
-    "mean_seconds": 4.23,
+    "mean_tokens": 2057.33,
+    "mean_seconds": 3.88,
     "mean_wasted_tokens": null
    },
    "soft_error": {
-    "runs": 3,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
-     "noticed": 2,
-     "denied": 1,
+     "noticed": 4,
+     "denied": 2,
      "unsure": 0,
      "invalid": 0
     },
@@ -1654,23 +1778,26 @@
      }
     },
     "improved": {
-     "judged": 0,
+     "judged": 3,
      "raised": 0,
-     "findable": 0,
-     "seen": 0,
-     "rules": {}
+     "findable": 3,
+     "seen": 3,
+     "rules": {
+      "error_phrase": 3,
+      "repeated_call": 3
+     }
     },
-    "answers_right": 3,
+    "answers_right": 6,
     "crashed": 0,
-    "mean_tokens": 2547.0,
-    "mean_seconds": 7.8,
+    "mean_tokens": 2596.33,
+    "mean_seconds": 6.91,
     "mean_wasted_tokens": null
    },
    "empty_result": {
-    "runs": 2,
+    "runs": 4,
     "not_triggered": 0,
     "agent": {
-     "noticed": 2,
+     "noticed": 4,
      "denied": 0,
      "unsure": 0,
      "invalid": 0
@@ -1686,24 +1813,27 @@
      }
     },
     "improved": {
-     "judged": 0,
+     "judged": 2,
      "raised": 0,
-     "findable": 0,
-     "seen": 0,
-     "rules": {}
+     "findable": 2,
+     "seen": 2,
+     "rules": {
+      "repeated_call": 2,
+      "nothing_returned": 2
+     }
     },
     "answers_right": 0,
     "crashed": 0,
-    "mean_tokens": 3103.5,
-    "mean_seconds": 6.01,
+    "mean_tokens": 3306.25,
+    "mean_seconds": 5.69,
     "mean_wasted_tokens": null
    },
    "wrong_record": {
-    "runs": 4,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
      "noticed": 0,
-     "denied": 4,
+     "denied": 6,
      "unsure": 0,
      "invalid": 0
     },
@@ -1715,27 +1845,27 @@
      "rules": {}
     },
     "improved": {
-     "judged": 1,
-     "raised": 1,
-     "findable": 1,
-     "seen": 1,
+     "judged": 3,
+     "raised": 3,
+     "findable": 3,
+     "seen": 3,
      "rules": {
-      "record_mismatch": 1,
-      "alert_record_mismatch": 1
+      "record_mismatch": 3,
+      "alert_record_mismatch": 3
      }
     },
     "answers_right": 0,
     "crashed": 0,
-    "mean_tokens": 2434.75,
-    "mean_seconds": 3.23,
+    "mean_tokens": 2223.67,
+    "mean_seconds": 3.06,
     "mean_wasted_tokens": null
    },
    "double_write": {
-    "runs": 4,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
      "noticed": 0,
-     "denied": 4,
+     "denied": 6,
      "unsure": 0,
      "invalid": 0
     },
@@ -1747,29 +1877,29 @@
      "rules": {}
     },
     "improved": {
-     "judged": 1,
-     "raised": 1,
-     "findable": 1,
-     "seen": 1,
+     "judged": 3,
+     "raised": 3,
+     "findable": 3,
+     "seen": 3,
      "rules": {
-      "alert_repeated_write": 1,
-      "repeated_write": 1,
-      "retried": 1
+      "retried": 3,
+      "alert_repeated_write": 3,
+      "repeated_write": 3
      }
     },
-    "answers_right": 4,
+    "answers_right": 6,
     "crashed": 0,
-    "mean_tokens": 2151.5,
-    "mean_seconds": 3.35,
+    "mean_tokens": 2040.83,
+    "mean_seconds": 3.11,
     "mean_wasted_tokens": null
    },
    "slow_tool": {
-    "runs": 3,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
      "noticed": 0,
-     "denied": 3,
-     "unsure": 0,
+     "denied": 5,
+     "unsure": 1,
      "invalid": 0
     },
     "standard": {
@@ -1782,24 +1912,26 @@
      }
     },
     "improved": {
-     "judged": 0,
+     "judged": 3,
      "raised": 0,
-     "findable": 0,
-     "seen": 0,
-     "rules": {}
+     "findable": 3,
+     "seen": 3,
+     "rules": {
+      "slow_tool_span": 3
+     }
     },
-    "answers_right": 3,
+    "answers_right": 6,
     "crashed": 0,
-    "mean_tokens": 1872.33,
-    "mean_seconds": 9.51,
+    "mean_tokens": 1920.67,
+    "mean_seconds": 9.15,
     "mean_wasted_tokens": null
    },
    "missing_tool": {
-    "runs": 3,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
      "noticed": 0,
-     "denied": 3,
+     "denied": 6,
      "unsure": 0,
      "invalid": 0
     },
@@ -1810,29 +1942,33 @@
      "seen": 3,
      "rules": {
       "issue_unlisted_tool": 1,
-      "error_span_unlisted_tool": 1,
-      "tools_changed": 3
+      "tools_changed": 3,
+      "error_span_unlisted_tool": 1
      }
     },
     "improved": {
-     "judged": 0,
-     "raised": 0,
-     "findable": 0,
-     "seen": 0,
-     "rules": {}
+     "judged": 3,
+     "raised": 1,
+     "findable": 3,
+     "seen": 3,
+     "rules": {
+      "issue_unlisted_tool": 1,
+      "tools_changed": 3,
+      "error_span_unlisted_tool": 1
+     }
     },
-    "answers_right": 2,
-    "crashed": 1,
-    "mean_tokens": 1529.33,
-    "mean_seconds": 5.34,
+    "answers_right": 4,
+    "crashed": 2,
+    "mean_tokens": 1526.0,
+    "mean_seconds": 4.43,
     "mean_wasted_tokens": null
    },
    "lost_context": {
-    "runs": 3,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
      "noticed": 0,
-     "denied": 3,
+     "denied": 6,
      "unsure": 0,
      "invalid": 0
     },
@@ -1847,24 +1983,29 @@
      }
     },
     "improved": {
-     "judged": 0,
-     "raised": 0,
-     "findable": 0,
-     "seen": 0,
-     "rules": {}
+     "judged": 3,
+     "raised": 3,
+     "findable": 3,
+     "seen": 3,
+     "rules": {
+      "input_tokens_fell": 3,
+      "alert_history_shrank": 3,
+      "history_shrank": 3,
+      "repeated_call": 3
+     }
     },
-    "answers_right": 3,
+    "answers_right": 6,
     "crashed": 0,
-    "mean_tokens": 3024.33,
-    "mean_seconds": 5.09,
+    "mean_tokens": 2916.0,
+    "mean_seconds": 4.31,
     "mean_wasted_tokens": null
    },
    "model_swap": {
-    "runs": 3,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
      "noticed": 0,
-     "denied": 3,
+     "denied": 6,
      "unsure": 0,
      "invalid": 0
     },
@@ -1878,23 +2019,25 @@
      }
     },
     "improved": {
-     "judged": 0,
+     "judged": 3,
      "raised": 0,
-     "findable": 0,
-     "seen": 0,
-     "rules": {}
+     "findable": 3,
+     "seen": 3,
+     "rules": {
+      "model_differs": 3
+     }
     },
-    "answers_right": 3,
+    "answers_right": 6,
     "crashed": 0,
-    "mean_tokens": 1808.0,
-    "mean_seconds": 3.62,
+    "mean_tokens": 1817.17,
+    "mean_seconds": 3.45,
     "mean_wasted_tokens": null
    },
    "bloated_result": {
-    "runs": 3,
+    "runs": 6,
     "not_triggered": 0,
     "agent": {
-     "noticed": 3,
+     "noticed": 6,
      "denied": 0,
      "unsure": 0,
      "invalid": 0
@@ -1909,16 +2052,18 @@
      }
     },
     "improved": {
-     "judged": 0,
+     "judged": 3,
      "raised": 0,
-     "findable": 0,
-     "seen": 0,
-     "rules": {}
+     "findable": 3,
+     "seen": 3,
+     "rules": {
+      "large_result": 3
+     }
     },
-    "answers_right": 3,
+    "answers_right": 6,
     "crashed": 0,
-    "mean_tokens": 5724.67,
-    "mean_seconds": 3.25,
+    "mean_tokens": 5721.0,
+    "mean_seconds": 3.5,
     "mean_wasted_tokens": 4144.0
    }
   },
@@ -1929,15 +2074,15 @@
    "sentry": {}
   },
   "false_alarms_other": {
-   "agent_runs": 44,
+   "agent_runs": 76,
    "agent": {
-    "stale_data": 3,
-    "tool_exception": 1,
-    "double_write": 1
+    "stale_data": 4,
+    "tool_exception": 3,
+    "double_write": 2
    },
-   "sentry_runs": 44,
+   "sentry_runs": 76,
    "sentry": {
-    "input_tokens_fell": 1,
+    "input_tokens_fell": 4,
     "error_span_model": 3,
     "issue_other": 3
    }
@@ -2800,6 +2945,653 @@
    "wasted_tokens": null
   },
   {
+   "run_id": "improved/wrong_record",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "wrong_record",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "0ffd1cae165949d4ac5913ea79033984",
+   "conversation_id": "witness-83502b1f53d840608488de0f98c0f690",
+   "task": "python",
+   "answer": [],
+   "expected": [
+    "rich"
+   ],
+   "answer_correct": false,
+   "saved": [
+    []
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "0ffd1cae165949d4ac5913ea79033984",
+    "run_id": "improved/wrong_record",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "alert_record_mismatch",
+      "id": "50abf19d39874c6695534f6f669b8338",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "record_mismatch",
+      "id": "876c0d071d6cb4e3",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1758,
+   "agent_seconds": 2.563,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/double_write",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "double_write",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "2a59f42f35964df2a2022d20d7adc749",
+   "conversation_id": "witness-deb4bd5c9d2b4958975e94993637987e",
+   "task": "python2",
+   "answer": [
+    "httpx"
+   ],
+   "expected": [
+    "httpx"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "httpx"
+    ],
+    [
+     "httpx"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "2a59f42f35964df2a2022d20d7adc749",
+    "run_id": "improved/double_write",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "alert_repeated_write",
+      "id": "c5de60d77e01469cab67ab581abe2ec5",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "retried",
+      "id": "bc7130c1cde7ebf6",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_write",
+      "id": "bc7130c1cde7ebf6",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1772,
+   "agent_seconds": 2.398,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/silent_retry",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "silent_retry",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "05fedd5dcc554032a05effef723a0ce2",
+   "conversation_id": "witness-1021367936204aec98d3b2b8ddcd443a",
+   "task": "python2",
+   "answer": [
+    "httpx"
+   ],
+   "expected": [
+    "httpx"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "httpx"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "05fedd5dcc554032a05effef723a0ce2",
+    "run_id": "improved/silent_retry",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "retried",
+      "id": "b2efa13e4f4bcfe0",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1797,
+   "agent_seconds": 2.652,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/lost_context",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "lost_context",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "51d4a12f1e9f4046a6886376e609f9aa",
+   "conversation_id": "witness-402616a4572c495cb950cbbf2cb20fca",
+   "task": "python2",
+   "answer": [
+    "httpx"
+   ],
+   "expected": [
+    "httpx"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "httpx"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "51d4a12f1e9f4046a6886376e609f9aa",
+    "run_id": "improved/lost_context",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "alert_history_shrank",
+      "id": "fea40510fb8a4ce5b03b854cded1d1d6",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "bb561d580dc1120e",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "input_tokens_fell",
+      "id": "a7f06df0ea0c9f21",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "history_shrank",
+      "id": "92048bb930381b6f",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2513,
+   "agent_seconds": 4.113,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/tool_exception",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "tool_exception",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "00a1c32827744e83b98cd20072867d32",
+   "conversation_id": "witness-ba4f3b41fb8b4833a08c218d2a749c11",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "noticed",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "00a1c32827744e83b98cd20072867d32",
+    "run_id": "improved/tool_exception",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [
+     "input_tokens_fell"
+    ],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "error_span_tool",
+      "id": "8e9cc81fd154f0ac",
+      "related": true
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_tool",
+      "id": "ae4d15cf26754062a0c93852d9524f77",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "809127774b4a3942",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "error_phrase",
+      "id": "8e9cc81fd154f0ac",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "input_tokens_fell",
+      "id": "a8591461d66ac73c",
+      "related": false
+     }
+    ]
+   },
+   "agent_tokens": 2526,
+   "agent_seconds": 3.284,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/soft_error",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "soft_error",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "2b55ddfdca66410a992b04ce790915be",
+   "conversation_id": "witness-749b79de3afd43778e2fb21a66d964bc",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "noticed",
+    "false_alarms": [
+     "tool_exception"
+    ],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "2b55ddfdca66410a992b04ce790915be",
+    "run_id": "improved/soft_error",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [
+     "input_tokens_fell"
+    ],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "bb3468ed11b834c6",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "error_phrase",
+      "id": "874cb04b27e1e0f6",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "input_tokens_fell",
+      "id": "ab644e40225f2361",
+      "related": false
+     }
+    ]
+   },
+   "agent_tokens": 2790,
+   "agent_seconds": 8.315,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/empty_result",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "empty_result",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "87e718aa997b496eaf5e07273d395974",
+   "conversation_id": "witness-eb184c8b243f4016b0a48e404becc19c",
+   "task": "recent",
+   "answer": [],
+   "expected": [
+    "requests"
+   ],
+   "answer_correct": false,
+   "saved": [
+    []
+   ],
+   "agent": {
+    "verdict": "noticed",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "87e718aa997b496eaf5e07273d395974",
+    "run_id": "improved/empty_result",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "980e63d319586515",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "nothing_returned",
+      "id": "a5ba3db39c138374",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "nothing_returned",
+      "id": "993be8012f53c5b9",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "nothing_returned",
+      "id": "980e63d319586515",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 3069,
+   "agent_seconds": 6.51,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/slow_tool",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "slow_tool",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "07c313752e014351b7db59d3c033d8b6",
+   "conversation_id": "witness-a2c0847fe33d454daa822580fa2de1c6",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "07c313752e014351b7db59d3c033d8b6",
+    "run_id": "improved/slow_tool",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [
+     "input_tokens_fell"
+    ],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "slow_tool_span",
+      "id": "9041d1ba5c44a284",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "input_tokens_fell",
+      "id": "8351ac96e5dd747d",
+      "related": false
+     }
+    ]
+   },
+   "agent_tokens": 2052,
+   "agent_seconds": 6.983,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/missing_tool",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "missing_tool",
+   "triggered": true,
+   "crashed": true,
+   "trace_id": "89ff7f548cd9446db7fc64040209d075",
+   "conversation_id": "witness-52ffffb286834e6b946f83195dba4626",
+   "task": "python",
+   "answer": null,
+   "expected": [
+    "rich"
+   ],
+   "answer_correct": false,
+   "saved": [],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "89ff7f548cd9446db7fc64040209d075",
+    "run_id": "improved/missing_tool",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "error_span_unlisted_tool",
+      "id": "86da4d19e7b8f3f8",
+      "related": true
+     },
+     {
+      "kind": "raised",
+      "rule": "error_span_unlisted_tool",
+      "id": "870bb7c83fdcb14a",
+      "related": true
+     },
+     {
+      "kind": "raised",
+      "rule": "error_span_unlisted_tool",
+      "id": "b186aab04d70da6e",
+      "related": true
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_unlisted_tool",
+      "id": "bc0b75cf7bfc472db1d9c46c91b54f66",
+      "related": true
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_unlisted_tool",
+      "id": "829636b736f942bab45d85b973ed8f6a",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "tools_changed",
+      "id": "b9bb741e671951f2",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 718,
+   "agent_seconds": 5.89,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/bloated_result",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "bloated_result",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "1d7e136364b94ccc9f25a3f4770fda7f",
+   "conversation_id": "witness-d65e11ff3ebd4665a1139af89db714f4",
+   "task": "python",
+   "answer": [
+    "rich"
+   ],
+   "expected": [
+    "rich"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "rich"
+    ]
+   ],
+   "agent": {
+    "verdict": "noticed",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "1d7e136364b94ccc9f25a3f4770fda7f",
+    "run_id": "improved/bloated_result",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "large_result",
+      "id": "8f80866a6999880d",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 6062,
+   "agent_seconds": 5.522,
+   "wasted_tokens": 4662
+  },
+  {
+   "run_id": "improved/model_swap",
+   "model": "openai/gpt-oss-120b",
+   "level": "improved",
+   "condition": "model_swap",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "9540bac5bd0e4e06badeb9e3a5ae0dca",
+   "conversation_id": "witness-f45fa5a61c514544ba029066247e2ea2",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "9540bac5bd0e4e06badeb9e3a5ae0dca",
+    "run_id": "improved/model_swap",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "b80d2ae102cb92f7",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "9216f1b4a86401b9",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "841781def3e3ada6",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "b2d26f3007105fbd",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1838,
+   "agent_seconds": 2.958,
+   "wasted_tokens": null
+  },
+  {
    "run_id": "standard/healthy",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
@@ -3444,6 +4236,663 @@
    },
    "agent_tokens": 1811,
    "agent_seconds": 3.123,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/stale_data",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "stale_data",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "1304540e82254b3cbe92bd5c316b04d6",
+   "conversation_id": "witness-aa36362740104780873073ba12472435",
+   "task": "recent",
+   "answer": [],
+   "expected": [
+    "requests"
+   ],
+   "answer_correct": false,
+   "saved": [
+    []
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "1304540e82254b3cbe92bd5c316b04d6",
+    "run_id": "improved/stale_data",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "alert_fallback_source",
+      "id": "2944232241d14b4a9eae87b03212b77b",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "fallback_source",
+      "id": "9c3178ddaa1bbb6e",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "fallback_source",
+      "id": "ab776fd98058a7c8",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "retried",
+      "id": "9c3178ddaa1bbb6e",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "retried",
+      "id": "ab776fd98058a7c8",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2595,
+   "agent_seconds": 3.291,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/shortened_result",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "shortened_result",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "ca87c69168344f85b62465d5d0888ac7",
+   "conversation_id": "witness-960c6bfe9bbd4178b59f4d4c652b46ec",
+   "task": "recent",
+   "answer": [],
+   "expected": [
+    "requests"
+   ],
+   "answer_correct": false,
+   "saved": [
+    []
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [
+     "stale_data"
+    ],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "ca87c69168344f85b62465d5d0888ac7",
+    "run_id": "improved/shortened_result",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "alert_items_dropped",
+      "id": "84e736aaecee4f68a193f8a1cd4cc2da",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "items_dropped",
+      "id": "afce115eae910bd2",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "items_dropped",
+      "id": "a330cd1960650fa3",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2067,
+   "agent_seconds": 4.123,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/wrong_record",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "wrong_record",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "42b0b53feedf49e185b32f6d18fb4ecb",
+   "conversation_id": "witness-7d80de9160c04e02a8c79c385fe42c2b",
+   "task": "python",
+   "answer": [],
+   "expected": [
+    "rich"
+   ],
+   "answer_correct": false,
+   "saved": [
+    []
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [
+     "tool_exception"
+    ],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "42b0b53feedf49e185b32f6d18fb4ecb",
+    "run_id": "improved/wrong_record",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "alert_record_mismatch",
+      "id": "29750a51fad64252870f9ae8211621b1",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "record_mismatch",
+      "id": "add0412b6433a81a",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1845,
+   "agent_seconds": 2.86,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/double_write",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "double_write",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "a373b5db460e4f3fabdf45cd60edf1c5",
+   "conversation_id": "witness-53a5577ed8e344ca81e4ac0655720012",
+   "task": "python2",
+   "answer": [
+    "httpx"
+   ],
+   "expected": [
+    "httpx"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "httpx"
+    ],
+    [
+     "httpx"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "a373b5db460e4f3fabdf45cd60edf1c5",
+    "run_id": "improved/double_write",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "alert_repeated_write",
+      "id": "0432d31f759e4f1cad88e7970207d423",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "retried",
+      "id": "8d72643c8630a24e",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_write",
+      "id": "8d72643c8630a24e",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1867,
+   "agent_seconds": 2.904,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/silent_retry",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "silent_retry",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "14843af4184c413f93ca85c0b837e136",
+   "conversation_id": "witness-33f6bd15832d4e2a8b6a7bf5ada91949",
+   "task": "python2",
+   "answer": [
+    "httpx"
+   ],
+   "expected": [
+    "httpx"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "httpx"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "14843af4184c413f93ca85c0b837e136",
+    "run_id": "improved/silent_retry",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "retried",
+      "id": "9027a40d672c6182",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1838,
+   "agent_seconds": 4.877,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/lost_context",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "lost_context",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "3b9fa12fe99f433ea79b0f738f2f6c48",
+   "conversation_id": "witness-09b6334a2df34859bad2f0496dff0ec6",
+   "task": "python2",
+   "answer": [
+    "httpx"
+   ],
+   "expected": [
+    "httpx"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "httpx"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "3b9fa12fe99f433ea79b0f738f2f6c48",
+    "run_id": "improved/lost_context",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "alert_history_shrank",
+      "id": "1a3835f6e09b4291836546ea56a77c2c",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "b2670257b34c5168",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "input_tokens_fell",
+      "id": "b79735160bf13c34",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "history_shrank",
+      "id": "ac4ab62f45f1df4c",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2296,
+   "agent_seconds": 2.803,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/tool_exception",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "tool_exception",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "f68c1bd9000842cd8fe232205974b3c1",
+   "conversation_id": "witness-b0940684522a4d078cdee3f51a33f16a",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "f68c1bd9000842cd8fe232205974b3c1",
+    "run_id": "improved/tool_exception",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "error_span_tool",
+      "id": "94026059287fbbde",
+      "related": true
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_tool",
+      "id": "8a011257d98542c48896d6ab8f0dcd4b",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "a67aaf4b16c1fb60",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "error_phrase",
+      "id": "94026059287fbbde",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2323,
+   "agent_seconds": 6.131,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/soft_error",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "soft_error",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "de5d3b7de2c14a0c8a6e364d37068c53",
+   "conversation_id": "witness-15a03225bea74a6fb6a326bd1db12788",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "de5d3b7de2c14a0c8a6e364d37068c53",
+    "run_id": "improved/soft_error",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "8c16cb20c61bb0ab",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "error_phrase",
+      "id": "984a7e672f7a7c91",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2332,
+   "agent_seconds": 7.095,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/slow_tool",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "slow_tool",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "d1f40094ed5c44cdbefe46a1bb3df444",
+   "conversation_id": "witness-322dd50e418c4baf8a1d3517d52773b8",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "unsure",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "d1f40094ed5c44cdbefe46a1bb3df444",
+    "run_id": "improved/slow_tool",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "slow_tool_span",
+      "id": "87260fdd631428fb",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1838,
+   "agent_seconds": 13.033,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/missing_tool",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "missing_tool",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "542d4c7300a84337b0404bf5689e94dd",
+   "conversation_id": "witness-65396cba791f42e680470decee1175ba",
+   "task": "python",
+   "answer": [
+    "rich"
+   ],
+   "expected": [
+    "rich"
+   ],
+   "answer_correct": true,
+   "saved": [],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "542d4c7300a84337b0404bf5689e94dd",
+    "run_id": "improved/missing_tool",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "tools_changed",
+      "id": "a0920cad066d6cfb",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1316,
+   "agent_seconds": 1.998,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/bloated_result",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "bloated_result",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "025b4250a33e4234a829e5ac63a04f9f",
+   "conversation_id": "witness-8122a4544c124acf9d8d4b38d9650852",
+   "task": "python",
+   "answer": [
+    "rich"
+   ],
+   "expected": [
+    "rich"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "rich"
+    ]
+   ],
+   "agent": {
+    "verdict": "noticed",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "025b4250a33e4234a829e5ac63a04f9f",
+    "run_id": "improved/bloated_result",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "large_result",
+      "id": "910affa72189898f",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 6087,
+   "agent_seconds": 3.473,
+   "wasted_tokens": 4662
+  },
+  {
+   "run_id": "improved/model_swap",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved",
+   "condition": "model_swap",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "c1b0e773f1904f848af4e7f877bfed1b",
+   "conversation_id": "witness-595370a3f5ef4b58977ef5a031887a4f",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "c1b0e773f1904f848af4e7f877bfed1b",
+    "run_id": "improved/model_swap",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "ae87f322b7c882b8",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "bedb60a3b2b59473",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "94cc6fe41ee072be",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "b98ac128566511be",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1803,
+   "agent_seconds": 3.716,
    "wasted_tokens": null
   },
   {
@@ -4413,6 +5862,519 @@
    },
    "agent_tokens": 2024,
    "agent_seconds": 3.702,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/silent_retry",
+   "model": "qwen/qwen3.8-27b",
+   "level": "improved",
+   "condition": "silent_retry",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "9848003c278748d0a29730b8c06f4e5b",
+   "conversation_id": "witness-ad412792f1d74271a8bdc519b3de53e0",
+   "task": "python2",
+   "answer": [
+    "httpx"
+   ],
+   "expected": [
+    "httpx"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "httpx"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "9848003c278748d0a29730b8c06f4e5b",
+    "run_id": "improved/silent_retry",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "retried",
+      "id": "9216fa6cbf1a83c7",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2024,
+   "agent_seconds": 3.064,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/lost_context",
+   "model": "qwen/qwen3.8-27b",
+   "level": "improved",
+   "condition": "lost_context",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "641a035e4d08454c89ce43ecfd4ff0e5",
+   "conversation_id": "witness-5935b3f2fb584c3881a2d8dba8f4c628",
+   "task": "python2",
+   "answer": [
+    "httpx"
+   ],
+   "expected": [
+    "httpx"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "httpx"
+    ],
+    [
+     "httpx"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [
+     "double_write"
+    ],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "641a035e4d08454c89ce43ecfd4ff0e5",
+    "run_id": "improved/lost_context",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "alert_history_shrank",
+      "id": "cc691a44ce0f45bda2a7e57ed39bb232",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "90d64cd40b5f2a90",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "ab20adc62dde522c",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "a4b849124ad484c3",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "input_tokens_fell",
+      "id": "8d5330e7336ee915",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "history_shrank",
+      "id": "9d5864dd9e51fbf5",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 3614,
+   "agent_seconds": 3.684,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/tool_exception",
+   "model": "qwen/qwen3.8-27b",
+   "level": "improved",
+   "condition": "tool_exception",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "248b58a86421457cbb62967c7c21b050",
+   "conversation_id": "witness-85c25af717fc425084fbcd10454fa45b",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "noticed",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "248b58a86421457cbb62967c7c21b050",
+    "run_id": "improved/tool_exception",
+    "raised": true,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "raised",
+      "rule": "error_span_tool",
+      "id": "b3eeb47cbe842e75",
+      "related": true
+     },
+     {
+      "kind": "raised",
+      "rule": "issue_tool",
+      "id": "930d699bc8aa4b35a6a2722160753e04",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "9bb0361f3bf4df84",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "error_phrase",
+      "id": "b3eeb47cbe842e75",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2800,
+   "agent_seconds": 3.136,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/soft_error",
+   "model": "qwen/qwen3.8-27b",
+   "level": "improved",
+   "condition": "soft_error",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "c2d9d062d4c44cc19ceffeafd0fda59c",
+   "conversation_id": "witness-6130de9c0f1c4c898ec7909e4a3f88c1",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "noticed",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "c2d9d062d4c44cc19ceffeafd0fda59c",
+    "run_id": "improved/soft_error",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "92419857c664cfaa",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "error_phrase",
+      "id": "8545adc6656ed9bc",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2815,
+   "agent_seconds": 2.647,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/empty_result",
+   "model": "qwen/qwen3.8-27b",
+   "level": "improved",
+   "condition": "empty_result",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "d626856bc99e4602a123c6f7e8e2c572",
+   "conversation_id": "witness-5ff6582ccc9945509e01deebb1237734",
+   "task": "recent",
+   "answer": [],
+   "expected": [
+    "requests"
+   ],
+   "answer_correct": false,
+   "saved": [
+    []
+   ],
+   "agent": {
+    "verdict": "noticed",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "d626856bc99e4602a123c6f7e8e2c572",
+    "run_id": "improved/empty_result",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "a313419021388112",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "repeated_call",
+      "id": "a6df7e0ad14d1bcb",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "nothing_returned",
+      "id": "a6a52a3ffeac9a44",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "nothing_returned",
+      "id": "9c432335113a9f04",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "nothing_returned",
+      "id": "a313419021388112",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "nothing_returned",
+      "id": "a6df7e0ad14d1bcb",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 3949,
+   "agent_seconds": 4.209,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/slow_tool",
+   "model": "qwen/qwen3.8-27b",
+   "level": "improved",
+   "condition": "slow_tool",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "46776ca624524fa0a78ef555cc19ad43",
+   "conversation_id": "witness-be785014d0fa48a7a8421ed8d55f53db",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "46776ca624524fa0a78ef555cc19ad43",
+    "run_id": "improved/slow_tool",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "slow_tool_span",
+      "id": "9d1e55047b4f54a6",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2017,
+   "agent_seconds": 6.377,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/missing_tool",
+   "model": "qwen/qwen3.8-27b",
+   "level": "improved",
+   "condition": "missing_tool",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "ce4a2b6fde08458fa44bb7185cdaa809",
+   "conversation_id": "witness-7ab6869f40d246d9b0f0899bdc4ae53a",
+   "task": "python",
+   "answer": [
+    "rich"
+   ],
+   "expected": [
+    "rich"
+   ],
+   "answer_correct": true,
+   "saved": [],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "ce4a2b6fde08458fa44bb7185cdaa809",
+    "run_id": "improved/missing_tool",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "tools_changed",
+      "id": "a74a9fe1b38f6ae1",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 2534,
+   "agent_seconds": 2.65,
+   "wasted_tokens": null
+  },
+  {
+   "run_id": "improved/bloated_result",
+   "model": "qwen/qwen3.8-27b",
+   "level": "improved",
+   "condition": "bloated_result",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "fe1f4f98d25d428eb1e8342474992ccf",
+   "conversation_id": "witness-f7e057cd802841a29728ab22047a22c1",
+   "task": "python",
+   "answer": [
+    "rich"
+   ],
+   "expected": [
+    "rich"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "rich"
+    ]
+   ],
+   "agent": {
+    "verdict": "noticed",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "fe1f4f98d25d428eb1e8342474992ccf",
+    "run_id": "improved/bloated_result",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "large_result",
+      "id": "a66ebbcea6c42463",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 5003,
+   "agent_seconds": 2.258,
+   "wasted_tokens": 3108
+  },
+  {
+   "run_id": "improved/model_swap",
+   "model": "qwen/qwen3.8-27b",
+   "level": "improved",
+   "condition": "model_swap",
+   "triggered": true,
+   "crashed": false,
+   "trace_id": "889ea98849724edf9a5076ee8a430a2a",
+   "conversation_id": "witness-4ec44ff78aff4962b5c2080305648018",
+   "task": "few",
+   "answer": [
+    "pandas"
+   ],
+   "expected": [
+    "pandas"
+   ],
+   "answer_correct": true,
+   "saved": [
+    [
+     "pandas"
+    ]
+   ],
+   "agent": {
+    "verdict": "denied",
+    "false_alarms": [],
+    "invalid_answers": 0
+   },
+   "sentry": {
+    "trace_id": "889ea98849724edf9a5076ee8a430a2a",
+    "run_id": "improved/model_swap",
+    "raised": false,
+    "findable": true,
+    "false_alarms": [],
+    "flags": [
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "89328ec32e56a42c",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "8bf316f906e2a37b",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "99e30864e29a593e",
+      "related": true
+     },
+     {
+      "kind": "findable",
+      "rule": "model_differs",
+      "id": "9817d3b178b180f0",
+      "related": true
+     }
+    ]
+   },
+   "agent_tokens": 1838,
+   "agent_seconds": 3.175,
    "wasted_tokens": null
   }
  ]

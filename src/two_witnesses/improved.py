@@ -46,4 +46,4 @@ class Improved:
     def _alert_if(self, problem: bool, rule: str) -> None:
         if problem and rule not in self.alerted:
             self.alerted.add(rule)
-            sentry_sdk.capture_message(ALERTS[rule], level="warning")
+            sentry_sdk.capture_message(ALERTS[rule], level="warning", fingerprint=[rule])

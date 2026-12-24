@@ -2,11 +2,13 @@
 
 import json
 import sys
+import threading
 from pathlib import Path
 
 import httpx2
 import pytest
 import sentry_sdk
+from conftest import FakeClock, capture_sentry
 
 from hearsay import tracing
 from hearsay.cli import result_path
@@ -41,25 +43,19 @@ def trace_of(record, spans, events):
 
 
 @pytest.fixture(scope="module")
-def experiment(tmp_path_factory):
-    """Every condition at both levels, in real time because Sentry times its own spans."""
-    transport = tracing.CapturingTransport()
-    tracing.init(tracing.FAKE_DSN, "witness-test", transport, server_name="two-witnesses")
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(harness, "SLOW_SECONDS", 2.1)  # still over the 2 s rule
-        patch.setattr(harness, "LATENCY_SECONDS", 0.02)
-        patch.setattr(harness, "TIMEOUT_SECONDS", 0.02)
-        model, gateway = cli.fake_model(Clock())
+def experiment():
+    """Every condition at both levels: spans of the real SDK, on the fake clock."""
+    clock = FakeClock()
+    with capture_sentry(clock, server_name="two-witnesses") as transport:
+        model, gateway = cli.fake_model(clock)
         records = {
             (level, name): execute_run(model, gateway, name, level, fake=True)
             for level in LEVELS
             for name in CONDITIONS
         }
-    sentry_sdk.flush()
-    spans, events = transport.spans(), cli.captured_events(transport)
-    sent = b"\n".join(envelope.serialize() for envelope in transport.envelopes).decode()
-    sentry_sdk.get_client().close()
-    sentry_sdk.get_global_scope().set_client(None)
+        sentry_sdk.flush()
+        spans, events = transport.spans(), cli.captured_events(transport)
+        sent = b"\n".join(envelope.serialize() for envelope in transport.envelopes).decode()
     verdicts = {key: judge(key[1], trace_of(r, spans, events)) for key, r in records.items()}
     return {
         "records": records,
@@ -73,6 +69,44 @@ def experiment(tmp_path_factory):
 def run(handler=scripted_reply, condition="healthy", level="standard", clock=None):
     model, gateway = cli.fake_model(clock, handler)
     return execute_run(model, gateway, condition, level, fake=True)
+
+
+# --- the spans are the SDK's, timed by the fake clock ---
+
+
+def test_spans_take_exactly_as_long_as_the_tools(experiment):
+    """Real time in any span would add at least microseconds, and a pause would add seconds."""
+    for record in experiment["records"].values():
+        spans = [s for s in experiment["spans"] if s["trace_id"] == record["trace_id"]]
+        seconds = {op: [] for op in ("gen_ai.execute_tool", "gen_ai.chat", "gen_ai.invoke_agent")}
+        for span in spans:
+            duration = span["end_timestamp"] - span["start_timestamp"]
+            seconds[span["attributes"]["sentry.op"]].append(duration)
+        tools = [call["seconds"] for call in record["calls"]]
+        assert seconds["gen_ai.execute_tool"] == pytest.approx(tools, abs=2e-6)
+        assert seconds["gen_ai.chat"] == pytest.approx([0] * record["agent_requests"], abs=2e-6)
+        assert seconds["gen_ai.invoke_agent"] == pytest.approx([sum(tools)], abs=2e-6)
+
+
+def test_flush_waits_for_spans_on_their_way(transport, monkeypatch):
+    """The SDK's thread is stopped between taking the spans and handing them over."""
+    taken, go_on = threading.Event(), threading.Event()
+    deliver = transport.capture_envelope
+
+    def held_up(envelope):
+        if threading.current_thread() is not threading.main_thread():
+            taken.set()
+            go_on.wait(10)
+        deliver(envelope)
+
+    monkeypatch.setattr(transport, "capture_envelope", held_up)
+    with sentry_sdk.start_span(name="only one"):
+        pass
+    assert taken.wait(10)
+    release = threading.Timer(0.1, go_on.set)
+    release.start()
+    sentry_sdk.flush()
+    assert [span["name"] for span in transport.spans()] == ["only one"]
 
 
 # --- conditions take effect ---
@@ -144,7 +178,7 @@ def test_bloat_is_about_1500_tokens(experiment):
     assert record["wasted_tokens"] == 3 * (sum(map(len, harness.FILLER)) // 4)
 
 
-def test_model_swap_is_invisible_to_the_agent_code():
+def test_model_swap_is_invisible_to_the_agent_code(clock):
     seen = []
 
     def handler(request):
@@ -153,7 +187,7 @@ def test_model_swap_is_invisible_to_the_agent_code():
         assert int(request.headers["content-length"]) == len(request.content)
         return scripted_reply(request)
 
-    record = run(handler, "model_swap", clock=Clock())
+    record = run(handler, "model_swap", clock=clock)
     assert seen == [("openai/gpt-oss-20b", False)] * 4 + [(FAKE_MODEL, True)]
     assert record["model"] == FAKE_MODEL
     use = record["usage_by_model"]
@@ -161,8 +195,8 @@ def test_model_swap_is_invisible_to_the_agent_code():
     assert sum(u["tokens"] for u in use.values()) == record["tokens"]
 
 
-def test_gateway_is_restored_after_a_failed_run():
-    model, gateway = cli.fake_model(Clock(), lambda request: httpx2.Response(500, json={}))
+def test_gateway_is_restored_after_a_failed_run(clock):
+    model, gateway = cli.fake_model(clock, lambda request: httpx2.Response(500, json={}))
     assert execute_run(model, gateway, "model_swap", "standard", True)["status"] == "error"
     assert gateway.reroute_to is None
 
@@ -543,6 +577,40 @@ def test_each_alert_is_sent_once_per_run(transport, clock):
     sentry_sdk.flush()
     messages = [e["message"] for e in cli.captured_events(transport)]
     assert messages == [improved.ALERTS["fallback_source"]]
+
+
+def test_each_kind_of_alert_is_its_own_issue(transport, clock):
+    """They are captured from one line, so without a fingerprint Sentry groups them together."""
+    cases = [  # condition, tool, arguments, rule
+        ("stale_data", READ_TOOLS[1], {"name": "requests"}, "fallback_source"),
+        ("shortened_result", READ_TOOLS[1], {"name": "requests"}, "items_dropped"),
+        ("wrong_record", READ_TOOLS[0], {"name": "rich"}, "record_mismatch"),
+        ("double_write", WRITE_TOOL, {"names": ["rich"]}, "repeated_write"),
+    ]
+    for condition, tool, arguments, _ in cases * 2:  # two runs of each
+        Harness(condition, clock, Improved()).call(tool, json.dumps(arguments))
+    sentry_sdk.flush()
+    events = cli.captured_events(transport)
+    rules = [rule for *_, rule in cases * 2]
+    assert [e["fingerprint"] for e in events] == [[rule] for rule in rules]
+    assert [e["message"] for e in events] == [improved.ALERTS[rule] for rule in rules]
+    assert {e["level"] for e in events} == {"warning"}
+    # Each is still linked to the span of the tool call it is about.
+    spans = [s for s in transport.spans() if s["attributes"]["sentry.op"] == "gen_ai.execute_tool"]
+    assert len(spans) == len(events)
+    assert [e["contexts"]["trace"]["span_id"] for e in events] == [s["span_id"] for s in spans]
+
+
+def test_alert_fingerprint_is_not_left_behind(transport, clock):
+    with sentry_sdk.start_span(name="agent") as agent:
+        tracing_level = Improved()
+        for length in (4, 2):
+            tracing_level.before_model_call(agent, length)
+        sentry_sdk.capture_message("something else")
+        sentry_sdk.capture_exception(ValueError("another"))
+    alert, *others = cli.captured_events(transport)
+    assert alert["fingerprint"] == ["history_shrank"] and len(others) == 2
+    assert not any("fingerprint" in event for event in others)
 
 
 # --- running, resuming, judging and reporting ---

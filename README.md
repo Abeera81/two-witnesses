@@ -8,19 +8,21 @@ A small agent compares two Python packages and saves a shortlist. We ran it heal
 
 ## Results
 
-**Standard tracing** (what Sentry's docs describe), 12 hidden faults, 35 runs, 3 models:
+12 hidden faults, 3 models, 35 runs at each tracing level:
 
-| | Runs |
-|---|---|
-| The agent noticed the fault | 7 of 35 |
-| Sentry raised an alert about it | 1 of 35 |
-| The evidence was in Sentry, if you looked | 20 of 35 |
+| | Standard tracing | Improved tracing |
+|---|---|---|
+| The agent noticed the fault | 7 of 35 | 7 of 35 |
+| Sentry raised an alert about it | 1 of 35 | 16 of 35 |
+| The evidence was in Sentry, if you looked | 20 of 35 | 35 of 35 |
 
-On healthy runs, neither the agent nor Sentry raised a false alarm.
+*Standard* is what Sentry's docs describe. *Improved* adds [40 lines](src/two_witnesses/improved.py). On healthy runs, neither the agent nor Sentry raised a false alarm at either level.
 
-Five faults were missed by the agent and invisible in Sentry in every standard run: old data, a shortened list, another package's data, a hidden retry, and a save executed twice.
+Five faults were missed by the agent and invisible in Sentry in every standard run: old data, a shortened list, another package's data, a hidden retry, and a save executed twice. With improved tracing, the hidden retry became findable (no alert, by design) and the other four raised an alert in every run.
 
-**Improved tracing** adds [40 lines](src/two_witnesses/improved.py). *These runs are still in progress: 14 hidden-fault runs so far.* All five of those faults became findable, and four of them raised an alert. The hidden retry raises none by design.
+Improved tracing does not repair the agent. It gave a wrong answer or none in 12 of 35 runs at both levels.
+
+![What Sentry showed for each fault, before and after](post/images/12-before-after.png)
 
 | Fault | What we did |
 |---|---|
@@ -50,7 +52,9 @@ Five faults were missed by the agent and invisible in Sentry in every standard r
 
 - We wrote the improved tracing knowing what the faults were, so it was likely to do well on them.
 - The agent is small and its package data is a saved [snapshot](data/pypi_primary.json) of PyPI. The old mirror is derived from it.
-- One condition never finished: `gpt-oss-20b` with `empty_result`, standard tracing. Groq could not parse the model's reply in two attempts.
+- One condition never finished: `gpt-oss-20b` with `empty_result`. Groq could not parse the model's reply in two attempts at each level.
+- The `input_tokens_fell` check also fired on 4 runs of `gpt-oss-120b` where no history was dropped. The reported count sometimes jumps for one call. We do not know why.
+- Partway through the improved runs we gave each warning its own `fingerprint`, because Sentry had grouped different warnings into one issue. Verdicts read each event's own title, so they are not affected.
 - Some alerts were about real failures we did not plant, such as rate limits and dropped connections. They are listed separately and never counted as noticing a fault.
 
 ## Run it
@@ -76,6 +80,7 @@ To play the demo, open `demo/index.html`. Run the tests with `uv run pytest`.
 
 ## What else is here
 
+- `post/`: the images of the challenge post, and the script that draws its charts from `results/experiment/summary.json`.
 - `src/hearsay/`, `results/pilot/`, `results/reexamine/`: our first idea. We asked agents to explain their own wrong answers, with and without their trace. The trace barely helped (4 of 9 correct against 3 of 9), so we dropped that claim. The shared harness, pacing and Sentry code still comes from there.
 - `results/witnesses/`: a three-run live check made before the experiment. It is not counted in the results.
 - `repro/openai_error_type.py`: shows that `sentry-sdk` 3.1.0 leaves `error.type` off the span of a failed OpenAI call.

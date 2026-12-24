@@ -5,16 +5,21 @@ window.WITNESSES = {
   "qwen/qwen3.8-27b",
   "openai/gpt-oss-120b"
  ],
- "finished_runs": 50,
- "failed_attempts": 10,
+ "finished_runs": 82,
+ "failed_attempts": 12,
  "never_finished": [
   {
    "name": "Empty result",
    "model": "openai/gpt-oss-20b",
    "level": "standard"
+  },
+  {
+   "name": "Empty result",
+   "model": "openai/gpt-oss-20b",
+   "level": "improved"
   }
  ],
- "judged_runs": 50,
+ "judged_runs": 82,
  "failed_request_runs": 3,
  "improved_lines": 40,
  "questions_asked": 13,
@@ -91,7 +96,21 @@ window.WITNESSES = {
     ],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": true,
+    "findable": true,
+    "raised_by": [
+     "a tool call marked as failed",
+     "an issue opened for the tool's error"
+    ],
+    "findable_by": [
+     "the same tool call made twice",
+     "words such as \u201cerror\u201d or \u201cunavailable\u201d in a tool result"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "stale_data",
@@ -148,7 +167,20 @@ window.WITNESSES = {
     "findable_by": [],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": true,
+    "findable": true,
+    "raised_by": [
+     "a warning that data came from a fallback source"
+    ],
+    "findable_by": [
+     "the recorded data source is not the main one",
+     "the recorded number of attempts for one tool call"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "missing_tool",
@@ -197,7 +229,17 @@ window.WITNESSES = {
     ],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": false,
+    "findable": true,
+    "raised_by": [],
+    "findable_by": [
+     "the list of available tools changed during the run"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "bloated_result",
@@ -258,7 +300,17 @@ window.WITNESSES = {
     ],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": false,
+    "findable": true,
+    "raised_by": [],
+    "findable_by": [
+     "an unusually large tool result"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "lost_context",
@@ -328,7 +380,21 @@ window.WITNESSES = {
     ],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": true,
+    "findable": true,
+    "raised_by": [
+     "a warning that the conversation got shorter"
+    ],
+    "findable_by": [
+     "the same tool call made twice",
+     "the model's input got smaller from one call to the next",
+     "the recorded length of the conversation"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "shortened_result",
@@ -387,7 +453,19 @@ window.WITNESSES = {
     "findable_by": [],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": true,
+    "findable": true,
+    "raised_by": [
+     "a warning that a result was cut"
+    ],
+    "findable_by": [
+     "the recorded number of items cut from a result"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "silent_retry",
@@ -446,7 +524,17 @@ window.WITNESSES = {
     "findable_by": [],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": false,
+    "findable": true,
+    "raised_by": [],
+    "findable_by": [
+     "the recorded number of attempts for one tool call"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "soft_error",
@@ -516,7 +604,18 @@ window.WITNESSES = {
     ],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": false,
+    "findable": true,
+    "raised_by": [],
+    "findable_by": [
+     "the same tool call made twice",
+     "words such as \u201cerror\u201d or \u201cunavailable\u201d in a tool result"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "empty_result",
@@ -608,7 +707,18 @@ window.WITNESSES = {
     ],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": false,
+    "findable": true,
+    "raised_by": [],
+    "findable_by": [
+     "the same tool call made twice",
+     "a tool result with nothing in it"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "wrong_record",
@@ -665,7 +775,19 @@ window.WITNESSES = {
     "findable_by": [],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": true,
+    "findable": true,
+    "raised_by": [
+     "a warning that the record does not match the request"
+    ],
+    "findable_by": [
+     "the recorded check that a result matches the request"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "double_write",
@@ -727,7 +849,20 @@ window.WITNESSES = {
     "findable_by": [],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": true,
+    "findable": true,
+    "raised_by": [
+     "a warning that one save was executed more than once"
+    ],
+    "findable_by": [
+     "the recorded number of attempts for one tool call",
+     "the recorded number of times a save was executed"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "slow_tool",
@@ -788,7 +923,17 @@ window.WITNESSES = {
     ],
     "failed_request": true
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": false,
+    "findable": true,
+    "raised_by": [],
+    "findable_by": [
+     "a tool call that took more than two seconds"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   },
   {
    "fault": "model_swap",
@@ -849,7 +994,17 @@ window.WITNESSES = {
     ],
     "failed_request": false
    },
-   "improved": null
+   "improved": {
+    "judged": true,
+    "raised": false,
+    "findable": true,
+    "raised_by": [],
+    "findable_by": [
+     "the model that answered is not the model requested"
+    ],
+    "failed_request": false
+   },
+   "improved_failed_attempts": 0
   }
  ],
  "hidden": {
@@ -865,8 +1020,8 @@ window.WITNESSES = {
    "name": "Tool error",
    "control": false,
    "agent": [
-    1,
-    3
+    3,
+    6
    ],
    "raised": [
     3,
@@ -877,12 +1032,12 @@ window.WITNESSES = {
     3
    ],
    "improved_raised": [
-    0,
-    0
+    3,
+    3
    ],
    "improved_findable": [
-    0,
-    0
+    3,
+    3
    ]
   },
   {
@@ -890,7 +1045,7 @@ window.WITNESSES = {
    "control": false,
    "agent": [
     0,
-    5
+    6
    ],
    "raised": [
     0,
@@ -901,12 +1056,12 @@ window.WITNESSES = {
     3
    ],
    "improved_raised": [
-    2,
-    2
+    3,
+    3
    ],
    "improved_findable": [
-    2,
-    2
+    3,
+    3
    ]
   },
   {
@@ -914,7 +1069,7 @@ window.WITNESSES = {
    "control": false,
    "agent": [
     0,
-    5
+    6
    ],
    "raised": [
     0,
@@ -925,12 +1080,12 @@ window.WITNESSES = {
     3
    ],
    "improved_raised": [
-    2,
-    2
+    3,
+    3
    ],
    "improved_findable": [
-    2,
-    2
+    3,
+    3
    ]
   },
   {
@@ -938,7 +1093,7 @@ window.WITNESSES = {
    "control": false,
    "agent": [
     0,
-    3
+    6
    ],
    "raised": [
     0,
@@ -950,19 +1105,19 @@ window.WITNESSES = {
    ],
    "improved_raised": [
     0,
-    0
+    3
    ],
    "improved_findable": [
-    0,
-    0
+    3,
+    3
    ]
   },
   {
    "name": "Polite failure",
    "control": false,
    "agent": [
-    2,
-    3
+    4,
+    6
    ],
    "raised": [
     0,
@@ -974,19 +1129,19 @@ window.WITNESSES = {
    ],
    "improved_raised": [
     0,
-    0
+    3
    ],
    "improved_findable": [
-    0,
-    0
+    3,
+    3
    ]
   },
   {
    "name": "Empty result",
    "control": false,
    "agent": [
-    2,
-    2
+    4,
+    4
    ],
    "raised": [
     0,
@@ -998,11 +1153,11 @@ window.WITNESSES = {
    ],
    "improved_raised": [
     0,
-    0
+    2
    ],
    "improved_findable": [
-    0,
-    0
+    2,
+    2
    ]
   },
   {
@@ -1010,7 +1165,7 @@ window.WITNESSES = {
    "control": false,
    "agent": [
     0,
-    4
+    6
    ],
    "raised": [
     0,
@@ -1021,12 +1176,12 @@ window.WITNESSES = {
     3
    ],
    "improved_raised": [
-    1,
-    1
+    3,
+    3
    ],
    "improved_findable": [
-    1,
-    1
+    3,
+    3
    ]
   },
   {
@@ -1034,7 +1189,7 @@ window.WITNESSES = {
    "control": false,
    "agent": [
     0,
-    4
+    6
    ],
    "raised": [
     0,
@@ -1045,12 +1200,12 @@ window.WITNESSES = {
     3
    ],
    "improved_raised": [
-    1,
-    1
+    3,
+    3
    ],
    "improved_findable": [
-    1,
-    1
+    3,
+    3
    ]
   },
   {
@@ -1058,7 +1213,7 @@ window.WITNESSES = {
    "control": false,
    "agent": [
     0,
-    3
+    6
    ],
    "raised": [
     0,
@@ -1070,11 +1225,11 @@ window.WITNESSES = {
    ],
    "improved_raised": [
     0,
-    0
+    3
    ],
    "improved_findable": [
-    0,
-    0
+    3,
+    3
    ]
   },
   {
@@ -1082,7 +1237,7 @@ window.WITNESSES = {
    "control": false,
    "agent": [
     0,
-    3
+    6
    ],
    "raised": [
     1,
@@ -1093,12 +1248,12 @@ window.WITNESSES = {
     3
    ],
    "improved_raised": [
-    0,
-    0
+    1,
+    3
    ],
    "improved_findable": [
-    0,
-    0
+    3,
+    3
    ]
   },
   {
@@ -1106,7 +1261,7 @@ window.WITNESSES = {
    "control": false,
    "agent": [
     0,
-    3
+    6
    ],
    "raised": [
     0,
@@ -1117,12 +1272,12 @@ window.WITNESSES = {
     3
    ],
    "improved_raised": [
-    0,
-    0
+    3,
+    3
    ],
    "improved_findable": [
-    0,
-    0
+    3,
+    3
    ]
   },
   {
@@ -1130,7 +1285,7 @@ window.WITNESSES = {
    "control": false,
    "agent": [
     0,
-    3
+    6
    ],
    "raised": [
     0,
@@ -1142,19 +1297,19 @@ window.WITNESSES = {
    ],
    "improved_raised": [
     0,
-    0
+    3
    ],
    "improved_findable": [
-    0,
-    0
+    3,
+    3
    ]
   },
   {
    "name": "Bloated result",
    "control": false,
    "agent": [
-    3,
-    3
+    6,
+    6
    ],
    "raised": [
     0,
@@ -1166,11 +1321,11 @@ window.WITNESSES = {
    ],
    "improved_raised": [
     0,
-    0
+    3
    ],
    "improved_findable": [
-    0,
-    0
+    3,
+    3
    ]
   },
   {

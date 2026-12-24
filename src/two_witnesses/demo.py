@@ -172,13 +172,13 @@ def _round(run: dict, runs: list[dict]) -> dict:
     condition = run["condition"]
     key = next(key for key, about in QUESTIONS.items() if about == condition)
     said = (run["testimony"] or {}).get(key)
-    improved = [
+    attempts = [
         r
         for r in runs
-        if (r["condition"], r["model"], r["level"], r["status"])
-        == (condition, run["model"], "improved", "ok")
-        and r["triggered"]
+        if (r["condition"], r["model"], r["level"]) == (condition, run["model"], "improved")
     ]
+    finished = [r for r in attempts if r["status"] == "ok"]
+    improved = [r for r in finished if r["triggered"]]
     steps, final = _steps(run)
     return {
         "fault": condition,
@@ -200,6 +200,8 @@ def _round(run: dict, runs: list[dict]) -> dict:
         },
         "standard": _verdict(run),
         "improved": _verdict(improved[0] if improved else None),
+        # Only if every attempt failed: how many there were.
+        "improved_failed_attempts": 0 if finished else len(attempts),
     }
 
 
