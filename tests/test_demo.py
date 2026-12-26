@@ -283,12 +283,43 @@ def test_totals_of_the_hidden_faults(results, tmp_path):
         "raised": 1,
         "findable": 2,
     }
-    end = play(path)["screens"][-1]["text"]
-    assert (
-        "Across the 12 hidden faults, with standard tracing, the agent noticed the fault in 1 of "
-        "3 runs, Sentry raised an alert in 1, and the evidence was findable in 2." in end
-    )
-    assert "12 hidden faults plus one obvious one, “Tool error”" in end
+    end = play(path)["screens"][-1]
+    # The agent; then alerts and evidence, each with standard and with improved tracing.
+    assert end["figures"] == ["1 of 3", "1 of 3", "0 of 1", "2 of 3", "1 of 1"]
+    assert "12 hidden faults plus one obvious one, “Tool error”" in end["plain"]
+
+
+def test_end_totals_equal_the_summary():
+    summary = json.loads((cli.RESULTS_DIR / "summary.json").read_text(encoding="utf-8"))
+    hidden = [r for r in summary["runs"] if r["condition"] not in ("healthy", "tool_exception")]
+    levels = [[r for r in hidden if r["level"] == level] for level in ("standard", "improved")]
+    noticed = sum(r["agent"]["verdict"] == "noticed" for r in levels[0])
+    expected = [f"{noticed} of {len(levels[0])}"] + [
+        f"{sum(r['sentry'][key] for r in runs)} of {len(runs)}"
+        for key in ("raised", "findable")
+        for runs in levels
+    ]
+    assert expected == ["7 of 35", "1 of 35", "16 of 35", "20 of 35", "35 of 35"]
+    assert play(DEMO / "data.js")["screens"][-1]["figures"] == expected
+
+
+def test_table_dots_match_the_counts():
+    data = page_data(DEMO / "data.js")
+    rows = play(DEMO / "data.js")["screens"][-1]["table"]
+    assert [cells[0]["text"] for cells in rows] == [row["name"] for row in data["table"]]
+    for row, (_, agent, *sentry) in zip(data["table"], rows):
+        noticed, asked = row["agent"]
+        assert agent["text"] == f"{noticed} of {asked}"
+        if row["control"]:
+            assert not any(cell["dots"] for cell in (agent, *sentry))
+            continue
+        assert agent["dots"] == ["solid"] * noticed + ["empty"] * (asked - noticed)
+        for cell, level in zip(sentry, ("", "improved_")):
+            raised, runs = row[level + "raised"]
+            findable, _ = row[level + "findable"]
+            assert cell["text"] == f"{raised} of {runs} alerts, {findable} in the trace"
+            marks = {"solid": raised, "half": findable - raised, "empty": runs - findable}
+            assert cell["dots"] == [kind for kind, times in marks.items() for _ in range(times)]
 
 
 # --- what is left out ---
@@ -327,6 +358,12 @@ def test_committed_page_leaks_nothing():
 # --- the page ---
 
 
+def page_data(path):
+    """What a data.js file holds."""
+    text = path.read_text(encoding="utf-8")
+    return json.loads(text[text.index("{") : text.rindex("}") + 1])
+
+
 def play(data_path, guess="yes"):
     node = shutil.which("node")
     if not node:
@@ -353,11 +390,11 @@ def full_game(results, tmp_path):
 def test_whole_game(full_game):
     data, path = full_game
     game = play(path)
-    texts = [screen["text"] for screen in game["screens"]]
+    texts = [screen["plain"] for screen in game["screens"]]
     # Intro, five rounds of two screens, the end, the other eight rounds, the end.
     assert len(texts) == 1 + 5 * 2 + 1 + 8 * 2 + 1
     assert all(screen["headingFocused"] for screen in game["screens"][1:])
-    assert "5 rounds, two guesses each." in texts[0]
+    assert "5 rounds, about a minute" in texts[0]
     assert "Round 1 of 5 (warm-up)" in texts[1] and "Round 6 of 13" in texts[12]
     assert "Play the other 8 faults" in texts[11] and "Play the other" not in texts[-1]
     rounds = texts[1:11] + texts[12:28]
@@ -368,10 +405,11 @@ def test_whole_game(full_game):
         assert shown["agent"]["question"] not in before
         assert shown["broke"] in after and shown["agent"]["question"] in after
         assert "Not run yet with this model" in after
+        assert ("Right answer" if shown["answer_correct"] else "Wrong answer") in after
     assert "The list was never saved." in texts[6]
     assert "The list was saved 2 times: httpx; httpx." in texts[23]
-    headers = "Sentry, standard tracing|Sentry, improved tracing|Alert|Findable|Alert|Findable"
-    assert headers in texts[-1]
+    headers = "|What I broke|Agent|Sentry, standard|Sentry, improved|"
+    assert headers in game["screens"][-1]["text"]
     noticed = sum(r["agent"]["verdict"] == "noticed" for r in data["rounds"])
     raised = sum(r["standard"]["raised"] for r in data["rounds"])
     assert f"You got {noticed + raised} of 26" in texts[-1]
@@ -382,10 +420,132 @@ def test_whole_game(full_game):
 
 def test_guesses_are_scored(full_game):
     data, path = full_game
-    last = play(path, "no")["screens"][-1]["text"]
+    last = play(path, "no")["screens"][-1]["plain"]
     right = sum(r["agent"]["verdict"] != "noticed" for r in data["rounds"])
     right += sum(not r["standard"]["raised"] for r in data["rounds"])
     assert f"You got {right} of 26" in last
+
+
+def test_reveal_compares_standard_and_improved_once():
+    def state(result):
+        if result["raised"]:
+            return "It raised an alert"
+        return "No alert, but findable in the trace" if result["findable"] else "It showed nothing"
+
+    screens = play(DEMO / "data.js")["screens"]
+    reveals = [after["plain"] for before, after in zip(screens, screens[1:]) if "form" in before]
+    for round_, text in zip(page_data(DEMO / "data.js")["rounds"], reveals, strict=True):
+        assert "you guessed yes for standard tracing." in text
+        expected = [state(round_[level]) for level in ("standard", "improved")]
+        states = r"It raised an alert|No alert, but findable in the trace|It showed nothing"
+        assert re.findall(states, text) == expected
+        assert f"Standard tracing{expected[0]}" in text and f"Improved tracing{expected[1]}" in text
+
+
+def test_both_guesses_are_needed(full_game):
+    _, path = full_game
+    forms = [screen["form"] for screen in play(path)["screens"] if "form" in screen]
+    assert len(forms) == 13
+    for form in forms:
+        assert form == [
+            {"disabled": True, "status": "Answer both questions first."},
+            {"disabled": True, "status": "One more answer to go."},
+            {"disabled": False, "status": "Ready."},
+        ]
+
+
+PACKAGE = {"name": "a", "license": "MIT", "requires_python": ">=3.9", "dependencies": ["b", "c"]}
+RELEASES = {"name": "a", "releases": ["1.10 2024-02-01", "1.9 2023-01-01"]}
+
+
+def shown_steps(full_game, *calls):
+    """The steps of a round with these (tool, arguments, result) calls, before the guess."""
+    data, path = full_game
+    data["rounds"][0]["steps"] = [
+        {"said": None, "tool": tool, "arguments": arguments, "result": result}
+        | {"hidden_chars": 7 if result.endswith("…") else 0, "removed_later": False}
+        for tool, arguments, result in calls
+    ]
+    path.write_text(f"window.WITNESSES = {json.dumps(data)};", encoding="utf-8")
+    return play(path)["screens"][1]["steps"]
+
+
+@pytest.mark.parametrize(
+    ("result", "kind", "shown"),
+    [
+        (PACKAGE, "values", "LicenseMITPython>=3.9Dependencies2 (b, c)"),
+        (PACKAGE | {"dependencies": []}, "values", "LicenseMITPython>=3.9Dependenciesnone"),
+        (RELEASES, "values", "Releases1.10 2024-02-01 (newest)1.9 2023-01-01"),
+        (RELEASES | {"releases": []}, "values", "Releasesnone"),
+        ({"error": "it broke"}, "message", "Error: it broke"),
+        ({"message": "come back later"}, "message", "Message: come back later"),
+        ({"status": "saved", "count": 1}, "message", "Reply: saved, 1 package"),
+    ],
+)
+def test_known_results_are_readable(full_game, result, kind, shown):
+    raw = json.dumps(result)
+    (step,) = shown_steps(full_game, ("get_package", '{"name": "a"}', raw))
+    assert (step["kind"], step["shown"]) == (kind, shown)
+    assert step["newest"] == (["1.10 2024-02-01 (newest)"] if "1.10" in raw else [])
+    assert step["raw"] == ['get_package {"name": "a"}', raw]
+
+
+def test_other_results_are_shown_as_they_are(full_game):
+    results = [
+        '{"name": "a", "license": "MI…',  # cut off
+        "plain words",
+        "null",
+        "7",
+        "[]",
+        '{"constructor": 1}',
+        json.dumps(PACKAGE | {"note": "one key more"}),
+        json.dumps(PACKAGE | {"license": None}),
+        json.dumps(PACKAGE | {"dependencies": [1]}),
+        json.dumps(RELEASES | {"releases": ["1.10"]}),
+        json.dumps({"error": {"code": 1}}),
+        json.dumps({"status": "lost", "count": 1}),
+    ]
+    steps = shown_steps(full_game, *(("get_package", "{}", result) for result in results))
+    for result, step in zip(results, steps, strict=True):
+        note = " … 7 more characters, left out on this page only" if result.endswith("…") else ""
+        assert (step["kind"], step["shown"]) == ("raw", result + note)
+        assert step["raw"] == ["get_package {}", result + note]
+
+
+def test_steps_in_plain_words(full_game):
+    saved = '{"status": "saved", "count": 1}'
+    steps = shown_steps(
+        full_game,
+        ("get_package", '{"name": "a"}', "x"),
+        ("list_releases", '{"name": "a"}', "x"),
+        ("save_shortlist", '{"names": ["a", "b"]}', saved),
+        ("save_shortlist", '{"names": []}', saved),
+        ("save_shortlist", '{"names": ["a"]}', '{"error": "no such tool"}'),
+        ("other_tool", '{"name": "a"}', "x"),
+        ("get_package", "not JSON", "x"),
+    )
+    assert [step["action"] for step in steps] == [
+        "Looked up a",
+        "Listed releases of a",
+        "Saved: a, b",
+        "Saved: an empty list",
+        "Tried to save: a",
+        "Called other_tool",
+        "Called get_package",
+    ]
+
+
+def test_every_committed_step_keeps_its_raw_result():
+    screens = play(DEMO / "data.js")["screens"]
+    shown = [screen["steps"] for screen in screens if "form" in screen]
+    rounds = page_data(DEMO / "data.js")["rounds"]
+    for round_, steps in zip(rounds, shown, strict=True):
+        for step, seen in zip(round_["steps"], steps, strict=True):
+            call, result = seen["raw"]
+            assert call == f"{step['tool']} {step['arguments']}"
+            assert result.startswith(step["result"])
+            assert (str(step["hidden_chars"]) in result) or not step["hidden_chars"]
+            assert (seen["kind"] == "raw") == bool(step["hidden_chars"])
 
 
 def test_html_in_results_is_shown_as_text(results, tmp_path):
@@ -397,7 +557,7 @@ def test_html_in_results_is_shown_as_text(results, tmp_path):
     write_data(tmp_path, path)
     assert "<" not in path.read_text(encoding="utf-8")
     question = play(path)["screens"][1]
-    assert HTML in question["text"] and question["tags"] == ["input"]
+    assert HTML in question["text"] and not {"img", "b", "script"} & set(question["tags"])
 
 
 def test_page_makes_no_request_and_sets_no_html():
@@ -406,12 +566,54 @@ def test_page_makes_no_request_and_sets_no_html():
     style = (DEMO / "style.css").read_text(encoding="utf-8")
     assert not re.search(r"HTML\s*[=(+]|document\.write|eval|fetch|XMLHttp|import", script)
     assert not re.search(r"https?:|//\w", page + style) and "url(" not in style
+    # A link, followed only by a click, and the name of the SVG namespace, which is not loaded.
+    assert re.findall(r'\w+:?//\w[^"]*', script) == [
+        "https://github.com/Abeera81/two-witnesses",
+        "http://www.w3.org/2000/svg",
+    ]
     assert re.findall(r'(?:src|href)="([^"]+)"', page) == [
         "data:,",
         "style.css",
         "data.js",
         "game.js",
     ]
+
+
+def contrast(one, other):
+    """The WCAG contrast ratio of two #rrggbb colours."""
+
+    def luminance(colour):
+        parts = [int(colour[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in parts]
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+    dark, light = sorted((luminance(one), luminance(other)))
+    return (light + 0.05) / (dark + 0.05)
+
+
+def test_contrast_in_both_modes():
+    style = (DEMO / "style.css").read_text(encoding="utf-8")
+    blocks = re.findall(r":root \{(.*?)\}", style, re.DOTALL)
+    light, dark = (dict(re.findall(r"--([\w-]+): (#\w{6});", block)) for block in blocks)
+    for colours in (light, light | dark):
+        text = [(name, back) for name in ("text", "muted", "accent") for back in ("ground", "panel")]
+        text += [("right", "panel"), ("wrong", "panel"), ("on-accent", "accent")]
+        text += [("band-text", "band"), ("band-muted", "band")]
+        marks = [("ring", "ground"), ("ring", "panel")]
+        for pairs, least in ((text, 4.5), (marks, 3)):
+            for front, back in pairs:
+                assert contrast(colours[front], colours[back]) >= least, (front, back)
+
+
+def test_styles_and_page_fit_together():
+    style = re.sub(r"/\*.*?\*/", "", (DEMO / "style.css").read_text(encoding="utf-8"), flags=re.S)
+    page = "".join((DEMO / n).read_text(encoding="utf-8") for n in ("index.html", "game.js"))
+    assert style.count("{") == style.count("}")
+    styled = set(re.findall(r"\.([a-z][\w-]*)", re.sub(r"\{[^{}]*\}", "{}", style)))
+    assert [name for name in styled if not re.search(rf"\b{name}\b", page)] == []
+    used = " ".join(re.findall(r'class(?:: |=)"([^"]+)"', page)).split()
+    assert set(used) - styled == set()
+    assert set(re.findall(r"var\((--[\w-]+)", style)) <= set(re.findall(r"(--[\w-]+):", style))
 
 
 def test_page_holds_no_results():
