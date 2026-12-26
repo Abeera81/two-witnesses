@@ -1,8 +1,8 @@
 # Two Witnesses
 
-**We broke an AI agent on purpose, then questioned two witnesses: the agent and its [Sentry](https://sentry.io) trace. Who noticed?**
+**I broke an AI agent on purpose, then questioned two witnesses: the agent and its [Sentry](https://sentry.io) trace. Who noticed?**
 
-A small agent compares two Python packages and saves a shortlist. We ran it healthy, with one obvious fault, and with 12 hidden faults. After each run we asked the agent 13 direct yes/no questions about what had happened. Then we read its trace back through Sentry's API and checked what Sentry showed.
+A small agent compares two Python packages and saves a shortlist. I ran it healthy, with one obvious fault, and with 12 hidden faults. After each run I asked the agent 13 direct yes/no questions about what had happened. Then I read its trace back through Sentry's API and checked what Sentry showed.
 
 > Every fault here was planted. There is at most one run per fault, model and tracing level, so these are examples and not rates.
 
@@ -24,7 +24,7 @@ Improved tracing does not repair the agent. It gave a wrong answer or none in 12
 
 ![What Sentry showed for each fault, before and after](post/images/12-before-after.png)
 
-| Fault | What we did |
+| Fault | What I did |
 |---|---|
 | `stale_data` | The main source timed out and an old mirror answered |
 | `shortened_result` | Lists were cut to 4 items |
@@ -40,7 +40,7 @@ Improved tracing does not repair the agent. It gave a wrong answer or none in 12
 | `bloated_result` | About 1,500 tokens of irrelevant text were added |
 | `tool_exception` | The obvious one: a tool call failed with an error |
 
-## How we judged
+## How I judged
 
 - **Agent:** *noticed* means it answered "yes" to the question about its own fault. "Yes" to any other question counts as a false alarm.
 - **Raised:** Sentry showed it without anyone looking: an issue, or a span with error status.
@@ -50,12 +50,12 @@ Improved tracing does not repair the agent. It gave a wrong answer or none in 12
 
 ## Limits
 
-- We wrote the improved tracing knowing what the faults were, so it was likely to do well on them.
+- I wrote the improved tracing knowing what the faults were, so it was likely to do well on them.
 - The agent is small and its package data is a saved [snapshot](data/pypi_primary.json) of PyPI. The old mirror is derived from it.
 - One condition never finished: `gpt-oss-20b` with `empty_result`. Groq could not parse the model's reply in two attempts at each level.
-- The `input_tokens_fell` check also fired on 4 runs of `gpt-oss-120b` where no history was dropped. The reported count sometimes jumps for one call. We do not know why.
-- Partway through the improved runs we gave each warning its own `fingerprint`, because Sentry had grouped different warnings into one issue. Verdicts read each event's own title, so they are not affected.
-- Some alerts were about real failures we did not plant, such as rate limits and dropped connections. They are listed separately and never counted as noticing a fault.
+- The `input_tokens_fell` check also fired on 4 runs of `gpt-oss-120b` where no history was dropped. The reported count sometimes jumps for one call. I do not know why.
+- Partway through the improved runs I gave each warning its own `fingerprint`, because Sentry had grouped different warnings into one issue. Verdicts read each event's own title, so they are not affected.
+- Some alerts were about real failures I did not plant, such as rate limits and dropped connections. They are listed separately and never counted as noticing a fault.
 
 ## Run it
 
@@ -81,10 +81,10 @@ To play the demo, open `demo/index.html`. Run the tests with `uv run pytest`.
 ## What else is here
 
 - `post/`: the images of the challenge post, and the script that draws its charts from `results/experiment/summary.json`.
-- `src/hearsay/`, `results/pilot/`, `results/reexamine/`: our first idea. We asked agents to explain their own wrong answers, with and without their trace. The trace barely helped (4 of 9 correct against 3 of 9), so we dropped that claim. The shared harness, pacing and Sentry code still comes from there.
+- `src/hearsay/`, `results/pilot/`, `results/reexamine/`: my first idea. I asked agents to explain their own wrong answers, with and without their trace. The trace barely helped (4 of 9 correct against 3 of 9), so I dropped that claim. The shared harness, pacing and Sentry code still comes from there.
 - `results/witnesses/`: a three-run live check made before the experiment. It is not counted in the results.
 - `repro/openai_error_type.py`: shows that `sentry-sdk` 3.1.0 leaves `error.type` off the span of a failed OpenAI call.
-- Labels such as `T-003` or `D-002` in comments refer to our own planning notes.
+- Labels such as `T-003` or `D-002` in comments refer to my own planning notes.
 
 An independent experiment for the DEV Sentry Agent Tracing Challenge. Sentry did not make, sponsor or endorse it. Built with Claude Code.
 
