@@ -1,4 +1,4 @@
-"""Draw the post's cover, diagram and results charts from results/experiment/summary.json.
+"""Draw the post's diagram and results charts from results/experiment/summary.json.
 
 Usage: python make_images.py <summary.json> <chrome executable>
 Writes PNGs to images/ next to this file. The before/after chart is drawn only when every
@@ -162,31 +162,6 @@ def diagram():
     )
 
 
-def cover(standard):
-    noticed = sum(agent_state(r) == "yes" for r in standard)
-    raised = sum(r["sentry"]["raised"] for r in standard)
-    findable = sum(r["sentry"]["findable"] for r in standard)
-    total = len(standard)
-    rows = [
-        (noticed, "times the agent noticed"),
-        (raised, "Sentry alert" if raised == 1 else "Sentry alerts"),
-        (findable, "times the proof was in the trace"),
-    ]
-    cells = "".join(
-        f'<div><div style="font-size:92px;font-weight:700;line-height:1">{n}</div>'
-        f'<div style="font-size:23px;color:#cfd6e4;margin-top:8px">{t}</div></div>'
-        for n, t in rows
-    )
-    return (
-        "<style>body{color:#fff;padding:44px 56px}</style>"
-        '<div style="font-size:46px;font-weight:700;line-height:1.15">I broke my AI agent 12 ways.'
-        "<br>Then I asked who noticed.</div>"
-        f'<div style="display:flex;gap:64px;margin-top:44px">{cells}</div>'
-        f'<div style="font-size:19px;color:#a9b3c7;margin-top:26px">{total} runs with a planted '
-        "fault, standard tracing</div>"
-    )
-
-
 def main():
     summary, chrome = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), sys.argv[2]
     hidden = {fault for fault, _ in FAULTS}
@@ -194,7 +169,6 @@ def main():
     standard = [r for r in runs if r["level"] == "standard"]
     improved = [r for r in runs if r["level"] == "improved"]
     print(len(standard), "standard and", len(improved), "improved runs")
-    render("00-cover.png", cover(standard), 1000, 420, chrome, "#1b2030")
     render("10-how-it-works.png", diagram(), 1000, 680, chrome)
     render(
         "11-standard-results.png",
