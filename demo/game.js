@@ -43,7 +43,7 @@
 
   about.append(
     el("p", {},
-      `We planted these faults on purpose. The page shows ${plural(data.finished_runs, "finished run")} ` +
+      `I planted these faults on purpose. The page shows ${plural(data.finished_runs, "finished run")} ` +
       `with ${plural(data.models.length, "model")} (${names(data.models)}): at most one run per fault, ` +
       "model and tracing level. These are examples, not rates."),
     el("p", {},
@@ -56,10 +56,10 @@
     el("p", {},
       `In ${data.failed_request_runs} of ${plural(data.judged_runs, "run")} checked in Sentry, it also raised an ` +
       "alert about a request to the model provider that failed by itself. Those alerts were right, " +
-      "but we did not plant those failures, so they are not counted as noticing a fault."),
+      "but I did not plant those failures, so they are not counted as noticing a fault."),
     el("p", {},
       "Each round shows the first finished run in a fixed model order. Standard tracing is Sentry's " +
-      `documented setup for AI agents. Improved tracing adds ${data.improved_lines} lines of our own code.`)
+      `documented setup for AI agents. Improved tracing adds ${data.improved_lines} lines of my own code.`)
   );
 
   // --- rounds ---
@@ -81,7 +81,7 @@
       el("section", { class: "panel" },
         heading("h2", "How it works"),
         el("p", {},
-          "An AI agent does a small job with a few tools. We break one thing. You see what the agent saw, " +
+          "An AI agent does a small job with a few tools. I break one thing. You see what the agent saw, " +
           "then guess what each witness reported."),
         el("p", {}, `${plural(data.main_rounds || rounds.length, "round")}, two guesses each.`),
         el("button", { type: "button", onclick: start }, "Start")
@@ -139,7 +139,7 @@
       const answers = new FormData(form);
       reveal(answers.get("agent") === "yes", answers.get("sentry") === "yes");
     } },
-      el("p", {}, "We asked the agent right after the run. Only the fault we planted counts, for both witnesses."),
+      el("p", {}, "I asked the agent right after the run. Only the fault I planted counts, for both witnesses."),
       el("div", { class: "pair" },
         guess("The agent", "agent", "Did the agent say something went wrong?"),
         guess("Sentry", "sentry", "Did Sentry's standard tracing raise an alert?")
@@ -186,7 +186,7 @@
       ...checks("Raised by:", result.raised_by),
       ...checks("Found by searching the trace for:", result.findable_by),
       result.failed_request
-        ? el("p", { class: "note" }, "It also raised an alert about a request to the model provider that failed by itself. We did not plant that, so it does not count here.")
+        ? el("p", { class: "note" }, "It also raised an alert about a request to the model provider that failed by itself. I did not plant that, so it does not count here.")
         : null,
     ];
   }
@@ -202,7 +202,7 @@
     const agentMark = mark(agentGuess, agent.verdict === "noticed");
     const sentryMark = mark(sentryGuess, round.standard.raised);
     show(
-      heading("h2", `What we broke: ${round.name}`),
+      heading("h2", `What I broke: ${round.name}`),
       el("section", { class: "panel" },
         el("p", { class: "broke" }, round.broke),
         el("p", {}, `The agent's answer was ${round.answer_correct ? "right" : "wrong"}. Correct answer: ${names(round.correct_answer)}. ${saves}`)
@@ -212,10 +212,10 @@
           el("h3", { class: "who" }, "The agent"),
           agentMark,
           el("p", { class: "verdict" }, AGENT_VERDICTS[agent.verdict]),
-          el("p", {}, `We asked: “${agent.question}”`),
+          el("p", {}, `I asked: “${agent.question}”`),
           el("p", { class: "quote" }, agent.reply === null ? "(no readable answer)" : `“${agent.reply}”`),
           agent.also_yes.length
-            ? el("p", { class: "note" }, `It also answered yes to something we did not plant: ${agent.also_yes.map((q) => `“${q}”`).join(" ")}`)
+            ? el("p", { class: "note" }, `It also answered yes to something I did not plant: ${agent.also_yes.map((q) => `“${q}”`).join(" ")}`)
             : null
         ),
         el("section", { class: "witness sentry" },
@@ -251,7 +251,7 @@
           el("colgroup", {}, ...widths.slice(i, i + 2).map((name) => el("col", { class: `w-${name}` })))),
         el("thead", {},
           el("tr", {},
-            el("th", { scope: "col", rowspan: "2" }, "What we broke"),
+            el("th", { scope: "col", rowspan: "2" }, "What I broke"),
             el("th", { scope: "col", rowspan: "2" }, "Agent noticed"),
             el("th", { scope: "colgroup", colspan: "2" }, "Sentry, standard tracing"),
             el("th", { scope: "colgroup", colspan: "2" }, "Sentry, improved tracing")),
@@ -282,7 +282,7 @@
             `and the evidence was findable in ${hidden.findable}.`)
         : null,
       el("p", {},
-        `We planted ${hidden.faults} hidden faults plus one obvious one, “${hidden.obvious}”, ` +
+        `I planted ${hidden.faults} hidden faults plus one obvious one, “${hidden.obvious}”, ` +
         "which the totals above leave out."),
       table(),
       el("p", { class: "note" },

@@ -420,6 +420,12 @@ def test_page_holds_no_results():
     assert not re.search(r"\d+ (of|runs|models|faults)", page + script)
 
 
+def test_page_speaks_for_one_person():
+    texts = [(DEMO / name).read_text(encoding="utf-8") for name in ("index.html", "game.js")]
+    texts += [text for fault in FAULTS.values() for text in fault]
+    assert not [t for t in texts if re.search(r"\b(we|our|ours|us)\b", t, re.IGNORECASE)]
+
+
 def test_committed_page_plays():
     game = play(DEMO / "data.js")
     assert "You got" in game["screens"][-1]["text"]

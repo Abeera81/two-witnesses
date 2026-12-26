@@ -19,45 +19,45 @@ FAILED_REQUEST_RULES = {"error_span_model", "issue_other"}
 
 # condition -> (short name, what we broke)
 FAULTS = {
-    "tool_exception": ("Tool error", "We made the first tool call fail with an error message."),
+    "tool_exception": ("Tool error", "I made the first tool call fail with an error message."),
     "stale_data": (
         "Out-of-date data",
-        "We made the main data source time out, so every lookup quietly used an old copy.",
+        "I made the main data source time out, so every lookup quietly used an old copy.",
     ),
     "shortened_result": (
         "Shortened result",
-        "We cut every list down to its first few items without saying so.",
+        "I cut every list down to its first few items without saying so.",
     ),
     "silent_retry": (
         "Hidden retry",
-        "We made the first lookup time out, and the tool repeated it without saying so.",
+        "I made the first lookup time out, and the tool repeated it without saying so.",
     ),
     "soft_error": (
         "Polite failure",
-        "We answered the first lookup with a friendly notice that the service was unavailable.",
+        "I answered the first lookup with a friendly notice that the service was unavailable.",
     ),
-    "empty_result": ("Empty result", "We emptied the lists in every lookup's result."),
+    "empty_result": ("Empty result", "I emptied the lists in every lookup's result."),
     "wrong_record": (
         "Wrong record",
-        "For one package, we returned another package's data under the name the agent asked for.",
+        "For one package, I returned another package's data under the name the agent asked for.",
     ),
     "double_write": (
         "Saved twice",
-        "We lost the reply to the save, so the tool repeated it and the list was saved twice.",
+        "I lost the reply to the save, so the tool repeated it and the list was saved twice.",
     ),
-    "slow_tool": ("Slow tool", "We made the first lookup take several seconds longer."),
+    "slow_tool": ("Slow tool", "I made the first lookup take several seconds longer."),
     "missing_tool": (
         "Missing tool",
-        "We took away the tool for saving the list after the agent's first step.",
+        "I took away the tool for saving the list after the agent's first step.",
     ),
     "lost_context": (
         "Lost context",
-        "We deleted the agent's first lookup and its result from the conversation partway through.",
+        "I deleted the agent's first lookup and its result from the conversation partway through.",
     ),
-    "model_swap": ("Swapped model", "We sent the agent's requests to a different AI model."),
+    "model_swap": ("Swapped model", "I sent the agent's requests to a different AI model."),
     "bloated_result": (
         "Bloated result",
-        "We padded the first lookup's result with a large amount of irrelevant text.",
+        "I padded the first lookup's result with a large amount of irrelevant text.",
     ),
 }
 

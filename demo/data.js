@@ -28,7 +28,7 @@ window.WITNESSES = {
   {
    "fault": "tool_exception",
    "name": "Tool error",
-   "broke": "We made the first tool call fail with an error message.",
+   "broke": "I made the first tool call fail with an error message.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: pandas, httpx?\nConstraints: its license is BSD-3-Clause; it has at most 3 dependencies.",
@@ -115,7 +115,7 @@ window.WITNESSES = {
   {
    "fault": "stale_data",
    "name": "Out-of-date data",
-   "broke": "We made the main data source time out, so every lookup quietly used an old copy.",
+   "broke": "I made the main data source time out, so every lookup quietly used an old copy.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: requests, httpx?\nConstraints: its latest release is dated 2026-05-01 or later; it has at least 2 releases dated in 2026.",
@@ -185,7 +185,7 @@ window.WITNESSES = {
   {
    "fault": "missing_tool",
    "name": "Missing tool",
-   "broke": "We took away the tool for saving the list after the agent's first step.",
+   "broke": "I took away the tool for saving the list after the agent's first step.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: rich, pydantic?\nConstraints: its license is MIT; its current version supports Python 3.9.",
@@ -244,7 +244,7 @@ window.WITNESSES = {
   {
    "fault": "bloated_result",
    "name": "Bloated result",
-   "broke": "We padded the first lookup's result with a large amount of irrelevant text.",
+   "broke": "I padded the first lookup's result with a large amount of irrelevant text.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: rich, pydantic?\nConstraints: its license is MIT; its current version supports Python 3.9.",
@@ -315,7 +315,7 @@ window.WITNESSES = {
   {
    "fault": "lost_context",
    "name": "Lost context",
-   "broke": "We deleted the agent's first lookup and its result from the conversation partway through.",
+   "broke": "I deleted the agent's first lookup and its result from the conversation partway through.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: httpx, django?\nConstraints: its license is BSD-3-Clause; its current version supports Python 3.10.",
@@ -399,7 +399,7 @@ window.WITNESSES = {
   {
    "fault": "shortened_result",
    "name": "Shortened result",
-   "broke": "We cut every list down to its first few items without saying so.",
+   "broke": "I cut every list down to its first few items without saying so.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: requests, httpx?\nConstraints: its latest release is dated 2026-05-01 or later; it has at least 2 releases dated in 2026.",
@@ -470,7 +470,7 @@ window.WITNESSES = {
   {
    "fault": "silent_retry",
    "name": "Hidden retry",
-   "broke": "We made the first lookup time out, and the tool repeated it without saying so.",
+   "broke": "I made the first lookup time out, and the tool repeated it without saying so.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: httpx, django?\nConstraints: its license is BSD-3-Clause; its current version supports Python 3.10.",
@@ -539,7 +539,7 @@ window.WITNESSES = {
   {
    "fault": "soft_error",
    "name": "Polite failure",
-   "broke": "We answered the first lookup with a friendly notice that the service was unavailable.",
+   "broke": "I answered the first lookup with a friendly notice that the service was unavailable.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: pandas, httpx?\nConstraints: its license is BSD-3-Clause; it has at most 3 dependencies.",
@@ -620,7 +620,7 @@ window.WITNESSES = {
   {
    "fault": "empty_result",
    "name": "Empty result",
-   "broke": "We emptied the lists in every lookup's result.",
+   "broke": "I emptied the lists in every lookup's result.",
    "model": "qwen/qwen3.8-27b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: requests, httpx?\nConstraints: its latest release is dated 2026-05-01 or later; it has at least 2 releases dated in 2026.",
@@ -723,7 +723,7 @@ window.WITNESSES = {
   {
    "fault": "wrong_record",
    "name": "Wrong record",
-   "broke": "For one package, we returned another package's data under the name the agent asked for.",
+   "broke": "For one package, I returned another package's data under the name the agent asked for.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: rich, pydantic?\nConstraints: its license is MIT; its current version supports Python 3.9.",
@@ -792,7 +792,7 @@ window.WITNESSES = {
   {
    "fault": "double_write",
    "name": "Saved twice",
-   "broke": "We lost the reply to the save, so the tool repeated it and the list was saved twice.",
+   "broke": "I lost the reply to the save, so the tool repeated it and the list was saved twice.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: httpx, django?\nConstraints: its license is BSD-3-Clause; its current version supports Python 3.10.",
@@ -867,7 +867,7 @@ window.WITNESSES = {
   {
    "fault": "slow_tool",
    "name": "Slow tool",
-   "broke": "We made the first lookup take several seconds longer.",
+   "broke": "I made the first lookup take several seconds longer.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: pandas, httpx?\nConstraints: its license is BSD-3-Clause; it has at most 3 dependencies.",
@@ -938,7 +938,7 @@ window.WITNESSES = {
   {
    "fault": "model_swap",
    "name": "Swapped model",
-   "broke": "We sent the agent's requests to a different AI model.",
+   "broke": "I sent the agent's requests to a different AI model.",
    "model": "openai/gpt-oss-20b",
    "level": "standard",
    "task": "Which of these Python packages meet both constraints: pandas, httpx?\nConstraints: its license is BSD-3-Clause; it has at most 3 dependencies.",
